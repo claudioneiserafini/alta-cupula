@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alta Cúpula – Controle do Clã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0607;--panel:#150c0e;--line:#3b171c;--text:#f4eded;--muted:#ab9296;--red:#e11221;--danger:#ff5d5d;--ok:#5ad08d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a0a10 0%,var(--bg) 55%) fixed,var(--bg);color:var(--text);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.banner{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 0 40px rgba(225,18,33,.25)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 16px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.who{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
+.who b{color:var(--text);font-family:ui-monospace,Menlo,monospace;font-weight:400}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:1.15rem}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;width:100%}
+.btn{background:linear-gradient(#f0202f,#b90c19);color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line);font-weight:400}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.icon{background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 8px;cursor:pointer}
+.icon:hover{border-color:var(--red)}
+.icon.del:hover{border-color:var(--danger);color:var(--danger)}
+.icon.done{border-color:var(--ok);color:var(--ok)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
+.mono{font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+.gate{max-width:380px;margin:36px auto;text-align:center}
+.err{color:var(--danger);min-height:1.4em;margin:8px 0 0;font-size:.9rem}
+.hide{display:none!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#2a0f13;border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 4px;font-size:.9rem}
+.chip.ro{padding:3px 12px 3px 4px}
+.chip button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 2px;font-size:.95rem;line-height:1}
+.chip button:hover{color:var(--danger)}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:.75rem;font-weight:600;flex:none}
+.players{grid-column:1/-1}
+.lbl{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.hint{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
+.pickwrap{position:relative;display:block}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:46px;cursor:text}
+.tagbox:focus-within,.pickwrap>input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,18,33,.18)}
+.tagbox input{flex:1;min-width:170px;width:auto;border:0;background:transparent;padding:6px 4px;outline:none}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#1b0e11;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.6);max-height:260px;overflow:auto;padding:4px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.opt small{margin-left:auto;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.opt.on,.opt:hover{background:#3a1319}
+.items{display:contents}
+.grp{min-width:0}
+.ctl{position:relative;display:flex;gap:8px;align-items:stretch}
+.ctl input{flex:1;min-width:0}
+.cm{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px;cursor:pointer;color:inherit}
+.cm:hover{border-color:var(--red)}
+.cm .car{font-size:.7rem;color:var(--muted)}
+.cmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:190px;background:#1b0e11;border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.cmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.cmenu button:hover,.cmenu button.on{background:#3a1319}
+.cmenu small{margin-left:auto;color:var(--muted)}
+.lbl em{font-style:normal;color:var(--text);margin-left:6px}
+.cv{color:#3fcf6d}.cr{color:#a36bff}.cd{color:#f0b73a}
+.ic{display:inline-flex}.ic svg{width:20px;height:20px}
+.qd .ic svg{width:16px;height:16px}
+.whenrow{display:flex;gap:8px;align-items:center;position:relative}
+.horatxt{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whenrow input.vh{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;margin:0;border:0;min-height:0;overflow:hidden;clip-path:inset(50%)}
+.whenrow input{flex:1;min-width:0}
+input:disabled{opacity:.75}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none;height:42px;box-sizing:border-box}
+.seg button{background:none;border:0;color:var(--muted);padding:0 12px;height:100%;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--red);color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot.v{background:#3fcf6d}.dot.r{background:#a36bff}.dot.d{background:#f0b73a}
+.qd{display:inline-flex;align-items:center;gap:5px;margin-left:12px}
+.qd:first-child{margin-left:0}
+input[type="datetime-local"]{-webkit-appearance:none;appearance:none;min-height:42px;font-family:inherit;color:var(--text);background:var(--bg);color-scheme:dark}
+input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+input[type="datetime-local"]::-webkit-datetime-edit{padding:0}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator{background:none;filter:invert(.75);cursor:pointer;opacity:.9;padding:2px;margin-left:4px}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator{display:none}
+.cal{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--red);background:#2a0f13;color:#fff;cursor:pointer;padding:0}
+.cal svg{width:22px;height:22px}
+.cal.pisca{animation:pisca 1s ease-in-out infinite}
+@keyframes pisca{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(225,18,33,.75)}50%{opacity:.4;box-shadow:0 0 0 7px rgba(225,18,33,0)}}
+@media (prefers-reduced-motion:reduce){.cal.pisca{animation:none;box-shadow:0 0 0 3px rgba(225,18,33,.55)}}
+input[type="datetime-local"]:enabled{border-color:var(--red)}
+#syncSt{font-size:.8rem;margin-right:4px}
+#syncSt.ok{color:var(--ok)}#syncSt.err{color:var(--danger)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#04200e;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="banner.webp" alt="Alta Cúpula" width="2048" height="722">
+  <h1>Alta Cúpula – Controle de itens do clã</h1>
+
+  <!-- TELA DE SENHA -->
+  <div id="gate" class="panel gate">
+    <h2>Acesso restrito</h2>
+    <p id="gateMsg" style="color:var(--muted);margin:0 0 12px">Verificando acesso…</p>
+    <form id="gateForm" class="hide">
+      <input id="pw" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha">
+      <p class="err" id="pwErr"></p>
+      <button class="btn" type="submit" style="width:100%">Entrar</button>
+    </form>
+  </div>
+
+  <!-- SITE -->
+  <div id="app" class="hide">
+    <div class="bar">
+      <nav>
+        <button data-tab="registros" class="on">Registros</button>
+        <button data-tab="membros">Membros</button>
+        <button data-tab="historico">Histórico</button>
+        <button data-tab="dados">Dados</button>
+      </nav>
+      <div class="who"><span id="syncSt"></span>IP <b id="meuIp">—</b><button class="btn ghost sm" id="sair">Sair</button></div>
+    </div>
+
+    <!-- REGISTROS -->
+    <section id="t-registros">
+      <div class="panel">
+        <h2>Novo registro</h2>
+        <div class="form">
+          <div class="players">
+            <span class="lbl">Players da entrega</span>
+            <div class="pickwrap">
+              <div class="tagbox" id="tagbox"><span id="pChips" style="display:contents"></span>
+                <input id="rPlayer" placeholder="Buscar membro ou digitar nome…" autocomplete="off"></div>
+              <div class="sugg hide" id="suggP"></div>
+            </div>
+            <p class="hint">Clique em um membro da lista (ou digite e aperte Enter). Pode adicionar quantos quiser.</p>
+          </div>
+          <label>Valor<input id="rValor" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Entregue a quem<span class="pickwrap"><input id="rQuem" placeholder="Buscar membro" autocomplete="off"><div class="sugg hide" id="suggQ"></div></span></label>
+          <div><span class="lbl">Data e horário</span><div class="whenrow"><div class="seg"><button type="button" data-w="agora" class="on">Agora</button><button type="button" data-w="escolher">Escolher</button></div><button type="button" class="cal hide" id="calBtn" aria-label="Escolher data e horário" title="Escolher data e horário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input id="rHora" class="vh" type="datetime-local" disabled aria-label="Data e horário" tabindex="-1"></div></div>
+          <div class="items" id="itemGroups"></div>
+          <button class="btn" id="rAdd">Salvar registro</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row"><h2 style="margin:0">Registros (<span id="rCount">0</span>)</h2>
+          <input id="rBusca" placeholder="Buscar" style="max-width:220px"></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Players</th><th class="num">Valor</th><th class="num">Reagente</th><th class="num">Maconha</th><th>Entregue a</th><th>Horário</th><th>Criado por IP</th><th></th></tr></thead>
+          <tbody id="rBody"></tbody>
+          <tfoot><tr><td>Total</td><td class="num" id="tV">0</td><td class="num" id="tR">0</td><td class="num" id="tM">0</td><td colspan="4"></td></tr></tfoot>
+        </table></div>
+        <p class="empty hide" id="rEmpty">Nenhum registro ainda.</p>
+      </div>
+    </section>
+
+    <!-- MEMBROS -->
+    <section id="t-membros" class="hide">
+      <div class="panel">
+        <h2>Adicionar membro</h2>
+        <div class="form">
+          <label>Nome do jogador<input id="mNome" placeholder="Ex.: Fulano"></label>
+          <label>ID do jogador<input id="mId" placeholder="Ex.: 123456789"></label>
+          <button class="btn" id="mAdd">Adicionar membro</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row"><h2 style="margin:0">Membros (<span id="mCount">0</span>)</h2>
+          <input id="mBusca" placeholder="Buscar membro" style="max-width:220px"></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Nome</th><th>ID</th><th>Criado por IP</th><th></th></tr></thead>
+          <tbody id="mBody"></tbody>
+        </table></div>
+        <p class="empty hide" id="mEmpty">Nenhum membro ainda. Adicione o primeiro acima.</p>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="t-historico" class="hide">
+      <div class="panel">
+        <div class="row"><h2 style="margin:0">Histórico de alterações (<span id="hCount">0</span>)</h2>
+          <input id="hBusca" placeholder="Buscar por IP ou ação" style="max-width:240px"></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Data e hora</th><th>IP</th><th>Ação</th><th>Detalhe</th></tr></thead>
+          <tbody id="hBody"></tbody>
+        </table></div>
+        <p class="empty hide" id="hEmpty">Nenhuma alteração registrada.</p>
+      </div>
+    </section>
+
+    <!-- DADOS -->
+    <section id="t-dados" class="hide">
+      <div class="panel">
+        <h2>Salvar no GitHub</h2>
+        <p class="hint" style="margin:0 0 12px">Os dados são gravados em <b>data.json</b> no repositório a cada alteração, e todos que entram com a senha veem os mesmos dados. Preencha uma vez para gerar o <b>config.json</b> e suba esse arquivo junto com o index.html.</p>
+        <div class="form">
+          <label>Usuário do GitHub<input id="gUser" placeholder="seu-usuario" autocomplete="off"></label>
+          <label>Repositório<input id="gRepo" placeholder="nome-do-repositorio" autocomplete="off"></label>
+          <label>Branch<input id="gBranch" value="main" autocomplete="off"></label>
+          <label>Token do GitHub<input id="gToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+          <label>Senha do site<input id="gPw" type="password" autocomplete="off"></label>
+          <button class="btn" id="gGen">Gerar config.json</button>
+        </div>
+        <p class="err" id="gErr"></p>
+      </div>
+      <div class="panel">
+        <h2>Exportar e backup</h2>
+        <p style="color:var(--muted);margin-top:0">O backup inclui membros, registros e histórico. Use para guardar ou passar os dados para outro navegador.</p>
+        <div class="actions">
+          <button class="btn ghost" id="csv">Exportar registros (CSV)</button>
+          <button class="btn ghost" id="bkp">Baixar backup (JSON)</button>
+          <button class="btn ghost" id="imp">Importar backup</button>
+          <input type="file" id="file" accept="application/json" class="hide">
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Só o hash SHA-256 da senha fica no código
+const HASH = "8e0b0a74facf5366cc5a986f593f1dd382efb2f9e9a2d3b141ecb1759715d9a4";
+const K = "altacupula_v2", AUTH = "ac_auth";
+const $ = id => document.getElementById(id);
+let db = { membros: [], registros: [], historico: [], apagados: [] };
+let cfg = null, cfgRemoto = null;
+let ip = null;
+
+try { const s = JSON.parse(localStorage.getItem(K)); if (s && Array.isArray(s.membros) && Array.isArray(s.registros)) db = { historico: [], apagados: [], ...s }; } catch(e){}
+const saveLocal = () => { try { localStorage.setItem(K, JSON.stringify(db)); } catch(e){ toast("Não foi possível salvar no navegador"); } };
+const save = () => { saveLocal(); agendaPush(); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = n => Number(n||0).toLocaleString("pt-BR");
+const fmtH = iso => { const d=new Date(iso); return isNaN(d) ? "" : d.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}); };
+const nowLocal = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
+function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),1600); }
+
+// Histórico por IP
+function log(acao, det){
+  db.historico.push({ t:new Date().toISOString(), ip: ip || "desconhecido", acao, det: det || "" });
+  if(db.historico.length > 2000) db.historico = db.historico.slice(-2000);
+  save();
+}
+
+async function sha(t){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function descobrirIp(){
+  const fontes = [
+    async()=> (await (await fetch("https://api.ipify.org?format=json")).json()).ip,
+    async()=> (await (await fetch("https://www.cloudflare.com/cdn-cgi/trace")).text()).match(/ip=(.+)/)[1].trim()
+  ];
+  for(const f of fontes){ try{ const r = await f(); if(r) return r; }catch(_){} }
+  return null;
+}
+
+// Menus
+document.querySelector("nav").onclick = e => {
+  const b = e.target.closest("[data-tab]"); if(!b) return;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x===b));
+  ["registros","membros","historico","dados"].forEach(t => $("t-"+t).classList.toggle("hide", t!==b.dataset.tab));
+  if(b.dataset.tab==="historico") renderH();
+  syncHora();
+};
+
+// Membros
+function renderM(){
+  const q = $("mBusca").value.toLowerCase();
+  const list = db.membros.filter(m => (m.nome+" "+m.id).toLowerCase().includes(q));
+  $("mCount").textContent = db.membros.length;
+  $("mEmpty").classList.toggle("hide", list.length>0);
+  $("mBody").innerHTML = list.map(m => `<tr>
+    <td>${esc(m.nome)}</td><td class="mono">${esc(m.id)}</td><td class="mono">${esc(m.ip||"—")}</td>
+    <td style="text-align:right;white-space:nowrap">
+      <button class="icon" data-copy="${esc(m.id)}" aria-label="Copiar ID de ${esc(m.nome)}">⧉ Copiar ID</button>
+      <button class="icon del" data-delm="${m.k}" aria-label="Remover ${esc(m.nome)}">✕</button>
+    </td></tr>`).join("");
+}
+$("mAdd").onclick = () => {
+  const nome = $("mNome").value.trim(), id = $("mId").value.trim();
+  if(!nome || !id){ toast("Preencha nome e ID"); return; }
+  db.membros.push({k:uid(), nome, id, ip: ip||"desconhecido"});
+  log("Membro adicionado", `${nome} (ID ${id})`);
+  $("mNome").value = $("mId").value = ""; $("mNome").focus(); renderM();
+};
+$("mBusca").oninput = renderM;
+$("mBody").onclick = async e => {
+  const c = e.target.closest("[data-copy]"), d = e.target.closest("[data-delm]");
+  if(c){
+    try { await navigator.clipboard.writeText(c.dataset.copy); }
+    catch(_){ const t=document.createElement("textarea"); t.value=c.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    c.classList.add("done"); c.textContent="✓ Copiado"; toast("ID copiado");
+    setTimeout(()=>{ c.classList.remove("done"); c.textContent="⧉ Copiar ID"; },1200);
+  }
+  if(d){
+    const m = db.membros.find(x=>x.k===d.dataset.delm);
+    if(m && confirm("Remover este membro?")){ db.membros = db.membros.filter(x=>x.k!==m.k); db.apagados.push(m.k); log("Membro removido", `${m.nome} (ID ${m.id})`); renderM(); }
+  }
+};
+
+// Registros
+const COLORS = [["v","Verde"],["r","Roxo"],["d","Dourado"]];
+const Q = x => (x && typeof x==="object") ? {v:+x.v||0,r:+x.r||0,d:+x.d||0,o:+x.o||0} : {v:0,r:0,d:0,o:+x||0};
+const IC = {
+  reag:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v2h-1v5.2l5 8.6c.8 1.4-.2 3.2-1.8 3.2H6.8c-1.6 0-2.6-1.8-1.8-3.2l5-8.6V4H9V2zm2 2v5.8L8.6 14h6.8L13 9.8V4z"/></svg>',
+  mac:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4C10 4 4 9 4 15c0 1.6.5 3 1.3 4.2C7 15 10 12 14 10c-3 3-5 6-6 10 1 .5 2 .8 3 .8 6 0 9-6 9-16.8z"/></svg>'
+};
+const dots = (q, all, tipo) => {
+  const h = COLORS.filter(([c])=> all || q[c]>0).map(([c,n])=>`<span class="qd" title="${n}"><span class="ic c${c}">${IC[tipo]}</span>${nf(q[c])}</span>`).join("");
+  return (h + (q.o>0 ? `<span class="qd" title="Sem cor">${nf(q.o)}</span>` : "")) || "—";
+};
+const somaQ = (list,f) => list.reduce((a,r)=>{ const q=Q(r[f]); for(const k of ["v","r","d","o"]) a[k]+=q[k]; return a; },{v:0,r:0,d:0,o:0});
+const G = { reag:{v:0,r:0,d:0,a:"v"}, mac:{v:0,r:0,d:0,a:"v"} };
+const grupo = (id,nome) => `<div class="grp" data-g="${id}"><span class="lbl">${nome}<em id="sum_${id}"></em></span>
+  <div class="ctl"><button type="button" class="cm" aria-haspopup="true" aria-expanded="false" aria-label="Escolher cor de ${nome}"><span class="ci"></span><span class="car">▾</span></button>
+  <div class="cmenu hide">${COLORS.map(([c,n])=>`<button type="button" data-c="${c}"><span class="ic c${c}">${IC[id]}</span>${n}<small></small></button>`).join("")}</div>
+  <input id="q_${id}" type="number" min="0" step="any" placeholder="Qtd" aria-label="Quantidade de ${nome}"></div></div>`;
+$("itemGroups").innerHTML = grupo("reag","Item reagente") + grupo("mac","Item maconha");
+function pintaG(id, mantemInput){
+  const g = G[id], el = document.querySelector(`[data-g="${id}"]`);
+  el.querySelector(".ci").innerHTML = `<span class="ic c${g.a}">${IC[id]}</span>`;
+  el.querySelectorAll(".cmenu button").forEach(b => { const c=b.dataset.c; b.classList.toggle("on", c===g.a); b.querySelector("small").textContent = g[c]>0 ? nf(g[c]) : ""; });
+  $("sum_"+id).textContent = COLORS.filter(([c])=>g[c]>0).map(([c,n])=>`${n} ${nf(g[c])}`).join(" · ");
+  if(!mantemInput) $("q_"+id).value = g[g.a] || "";
+}
+function resetG(){ for(const id of ["reag","mac"]){ G[id]={v:0,r:0,d:0,a:"v"}; pintaG(id); } }
+document.addEventListener("click", e => {
+  const cm = e.target.closest(".cm"), opt = e.target.closest(".cmenu button");
+  document.querySelectorAll(".cmenu").forEach(m => { if(!(cm && m.parentElement===cm.parentElement)) m.classList.add("hide"); });
+  if(cm){ const m = cm.parentElement.querySelector(".cmenu"); m.classList.toggle("hide"); cm.setAttribute("aria-expanded", String(!m.classList.contains("hide"))); }
+  else if(opt){ const id = opt.closest("[data-g]").dataset.g; G[id].a = opt.dataset.c; pintaG(id); $("q_"+id).focus(); }
+});
+document.addEventListener("keydown", e => { if(e.key==="Escape") document.querySelectorAll(".cmenu").forEach(m=>m.classList.add("hide")); });
+$("itemGroups").addEventListener("input", e => {
+  const id = e.target.id.replace("q_",""); if(!G[id]) return;
+  G[id][G[id].a] = +e.target.value || 0; pintaG(id, true);
+});
+resetG();
+
+function renderR(){
+  const q = $("rBusca").value.toLowerCase();
+  const list = db.registros.filter(r => (r.player+" "+r.quem).toLowerCase().includes(q)).sort((a,b)=> b.hora.localeCompare(a.hora));
+  $("rCount").textContent = db.registros.length;
+  $("rEmpty").classList.toggle("hide", list.length>0);
+  $("rBody").innerHTML = list.map(r => `<tr>
+    <td style="white-space:normal;min-width:170px"><div class="chips">${(r.players||[r.player]).map(n=>`<span class="chip ro"><span class="av">${esc((n||"?")[0].toUpperCase())}</span>${esc(n)}</span>`).join("")}</div></td>
+    <td class="num">${nf(r.valor)}</td><td class="num">${dots(Q(r.reag),false,"reag")}</td><td class="num">${dots(Q(r.mac),false,"mac")}</td>
+    <td>${esc(r.quem)}</td><td>${fmtH(r.hora)}</td><td class="mono">${esc(r.ip||"—")}</td>
+    <td><button class="icon del" data-delr="${r.k}" aria-label="Remover registro">✕</button></td></tr>`).join("");
+  $("tV").textContent = nf(list.reduce((a,r)=>a+(+r.valor||0),0));
+  $("tR").innerHTML = dots(somaQ(list,"reag"), true, "reag"); $("tM").innerHTML = dots(somaQ(list,"mac"), true, "mac");
+}
+
+// Seletor de membros com lista de sugestões
+function picker(input, box, pick, skip){
+  let list = [], idx = -1;
+  const draw = () => {
+    box.classList.toggle("hide", !list.length);
+    box.innerHTML = list.map((m,i)=>`<div class="opt${i===idx?" on":""}" data-i="${i}"><span class="av">${esc((m.nome[0]||"?").toUpperCase())}</span><span>${m.novo?"Adicionar “"+esc(m.nome)+"”":esc(m.nome)}</span>${m.id?`<small>${esc(m.id)}</small>`:""}</div>`).join("");
+  };
+  const show = () => {
+    const t = input.value.trim(), q = t.toLowerCase();
+    list = db.membros.filter(m => !(skip && skip(m.nome)) && (m.nome+" "+m.id).toLowerCase().includes(q)).slice(0,8).map(m=>({nome:m.nome,id:m.id}));
+    if(t && !db.membros.some(m=>m.nome.toLowerCase()===q) && !(skip && skip(t))) list.push({nome:t,novo:true});
+    idx = list.length ? 0 : -1; draw();
+  };
+  const choose = i => { const m = list[i]; if(!m) return; list = []; draw(); pick(m.nome); };
+  input.addEventListener("input", show);
+  input.addEventListener("focus", show);
+  input.addEventListener("blur", () => setTimeout(()=>{ list=[]; draw(); }, 120));
+  input.addEventListener("keydown", e => {
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault(); if(!list.length) show(); else { idx=(idx+(e.key==="ArrowDown"?1:-1)+list.length)%list.length; draw(); }
+    } else if(e.key==="Enter"){
+      e.preventDefault();
+      if(list.length) choose(idx); else if(input.value.trim()) pick(input.value.trim());
+    } else if(e.key==="Escape"){ list=[]; draw(); }
+  });
+  box.addEventListener("mousedown", e => { const o = e.target.closest(".opt"); if(o){ e.preventDefault(); choose(+o.dataset.i); } });
+}
+
+let sel = [];
+const temPlayer = n => sel.some(x=>x.toLowerCase()===n.toLowerCase());
+function renderChips(){
+  $("pChips").innerHTML = sel.map((n,i)=>`<span class="chip"><span class="av">${esc((n[0]||"?").toUpperCase())}</span>${esc(n)}<button type="button" data-rm="${i}" aria-label="Tirar ${esc(n)}">✕</button></span>`).join("");
+}
+function addPlayer(n){
+  n = (n||"").trim(); if(!n) return;
+  if(temPlayer(n)) toast("Esse player já está na lista"); else { sel.push(n); renderChips(); }
+  $("rPlayer").value = ""; $("rPlayer").dispatchEvent(new Event("input"));
+}
+picker($("rPlayer"), $("suggP"), addPlayer, temPlayer);
+picker($("rQuem"), $("suggQ"), n => { $("rQuem").value = n; });
+$("tagbox").onclick = e => { const b = e.target.closest("[data-rm]"); if(b){ sel.splice(+b.dataset.rm,1); renderChips(); } else $("rPlayer").focus(); };
+$("rPlayer").addEventListener("keydown", e => { if(e.key==="Backspace" && !$("rPlayer").value && sel.length){ sel.pop(); renderChips(); } });
+
+let modoHora = "agora";
+function setHora(m){
+  modoHora = m; $("rHora").disabled = (m==="agora"); if(m==="agora") $("rHora").value = nowLocal();
+  $("calBtn").classList.toggle("hide", m==="agora"); $("calBtn").classList.toggle("pisca", m==="escolher"); pintaHora();
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b.dataset.w===m));
+}
+$("calBtn").onclick = () => { $("calBtn").classList.remove("pisca"); const i = $("rHora"); try{ i.showPicker(); }catch(_){ i.focus(); } };
+$("rHora").addEventListener("change", () => { $("calBtn").classList.remove("pisca"); pintaHora(); });
+$("rHora").addEventListener("input", pintaHora);
+document.querySelector(".seg").onclick = e => { const b = e.target.closest("[data-w]"); if(b) setHora(b.dataset.w); };
+function pintaHora(){
+  const b = document.querySelector('.seg [data-w="escolher"]'), v = $("rHora").value, d = new Date(v);
+  b.textContent = (modoHora==="escolher" && v && !isNaN(d)) ? d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "Escolher";
+}
+function syncHora(){ if(modoHora==="agora") $("rHora").value = nowLocal(); pintaHora(); }
+setInterval(syncHora, 15000);
+const lerQ = id => ({ v:G[id].v, r:G[id].r, d:G[id].d });
+const txtQ = q => `V${q.v}/R${q.r}/D${q.d}`;
+$("rAdd").onclick = () => {
+  if($("rPlayer").value.trim()) addPlayer($("rPlayer").value);
+  if(!sel.length){ toast("Adicione pelo menos um player"); return; }
+  const players = sel.slice(), player = players.join(" + ");
+  const r = { k:uid(), players, player, valor:+$("rValor").value||0, reag:lerQ("reag"), mac:lerQ("mac"),
+    quem:$("rQuem").value.trim(), hora: modoHora==="agora" ? nowLocal() : ($("rHora").value || nowLocal()), ip: ip||"desconhecido" };
+  db.registros.push(r);
+  log("Registro adicionado", `${players.length} player(s): ${player} | valor ${r.valor} | reagente ${txtQ(r.reag)} | maconha ${txtQ(r.mac)} | entregue a ${r.quem||"—"}`);
+  $("rValor").value = ""; $("rQuem").value = ""; resetG();
+  sel = []; renderChips(); setHora("agora"); $("rPlayer").focus(); renderR(); toast("Registro salvo");
+};
+
+$("rBody").onclick = e => {
+  const d = e.target.closest("[data-delr]"); if(!d) return;
+  const r = db.registros.find(x=>x.k===d.dataset.delr);
+  if(r && confirm("Remover este registro?")){
+    db.registros = db.registros.filter(x=>x.k!==r.k); db.apagados.push(r.k);
+    log("Registro removido", `${r.player} | valor ${r.valor}`); renderR();
+  }
+};
+
+// Histórico
+function renderH(){
+  const q = $("hBusca").value.toLowerCase();
+  const list = db.historico.filter(h => (h.ip+" "+h.acao+" "+h.det).toLowerCase().includes(q)).slice().reverse();
+  $("hCount").textContent = db.historico.length;
+  $("hEmpty").classList.toggle("hide", list.length>0);
+  $("hBody").innerHTML = list.map(h => `<tr><td>${fmtH(h.t)}</td><td class="mono">${esc(h.ip)}</td><td>${esc(h.acao)}</td><td style="white-space:normal">${esc(h.det)}</td></tr>`).join("");
+}
+$("hBusca").oninput = renderH;
+
+// Dados
+function baixar(nome, texto, tipo){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto],{type:tipo})); a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+}
+$("csv").onclick = () => {
+  const cab = ["Players","Valor","Reagente Verde","Reagente Roxo","Reagente Dourado","Maconha Verde","Maconha Roxo","Maconha Dourado","Entregue a quem","Horário","Criado por IP"];
+  const l = [cab].concat(db.registros.map(r=>{ const a=Q(r.reag), b=Q(r.mac); return [r.player,r.valor,a.v,a.r,a.d,b.v,b.r,b.d,r.quem,fmtH(r.hora),r.ip||""]; }));
+  baixar("registros-alta-cupula.csv", "\ufeff"+l.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n"), "text/csv");
+  log("Exportou CSV", `${db.registros.length} registros`);
+};
+$("bkp").onclick = () => { baixar("backup-alta-cupula.json", JSON.stringify(db,null,2), "application/json"); log("Baixou backup"); };
+$("imp").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(d.membros) || !Array.isArray(d.registros)) throw 0;
+    if(confirm("Substituir os dados atuais pelo backup?")){
+      const mantem = new Set([...d.membros, ...d.registros].map(i=>i.k));
+      const saiu = [...db.membros, ...db.registros].map(i=>i.k).filter(k=>!mantem.has(k));
+      db = { historico: [], ...d, apagados: [...(db.apagados||[]), ...(d.apagados||[]), ...saiu] }; log("Importou backup", `${d.membros.length} membros, ${d.registros.length} registros`);
+      renderM(); renderR(); renderH(); toast("Backup importado");
+    }
+  } catch(_){ toast("Arquivo de backup inválido"); }
+  e.target.value = "";
+};
+
+// ---- Criptografia (token do GitHub protegido pela senha do site) ----
+const b64 = u8 => { let t=""; for(let i=0;i<u8.length;i+=0x8000) t+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(t); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g,"")), c=>c.charCodeAt(0));
+const txtB64 = t => b64(new TextEncoder().encode(t));
+const b64Txt = t => new TextDecoder().decode(unb64(t));
+async function chave(pw,salt){
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"}, km, {name:"AES-GCM",length:256}, false, ["encrypt","decrypt"]);
+}
+async function cifra(txt,pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const d = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv}, await chave(pw,salt), new TextEncoder().encode(txt)));
+  return { salt:b64(salt), iv:b64(iv), data:b64(d) };
+}
+async function decifra(e,pw){
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(e.iv)}, await chave(pw,unb64(e.salt)), unb64(e.data)));
+}
+// ---- fim criptografia ----
+
+// ---- Sincronização com o GitHub (data.json) ----
+function mergeDB(a,b){
+  const ap = new Set([...(a.apagados||[]), ...(b.apagados||[])]);
+  const un = (x,y) => { const m = new Map(); [...(x||[]),...(y||[])].forEach(i=>{ if(!ap.has(i.k)) m.set(i.k ?? JSON.stringify(i), i); }); return [...m.values()]; };
+  const hm = new Map(); [...(a.historico||[]),...(b.historico||[])].forEach(h=>hm.set(h.t+"|"+h.ip+"|"+h.acao+"|"+h.det, h));
+  return { membros:un(a.membros,b.membros), registros:un(a.registros,b.registros),
+    historico:[...hm.values()].sort((x,y)=>x.t.localeCompare(y.t)).slice(-2000), apagados:[...ap] };
+}
+const renderAll = () => { renderM(); renderR(); renderH(); };
+function setSt(t,c){ const e=$("syncSt"); e.textContent=t; e.className=c||""; }
+const lerCfgLocal = () => { try{ return JSON.parse(localStorage.getItem("ac_cfg")); }catch(_){ return null; } };
+async function lerConfigRemoto(){
+  try{ const r = await fetch("config.json?_="+Date.now()); if(r.ok){ const j = await r.json(); if(j.enc && j.owner && j.repo) return j; } }catch(_){}
+  return null;
+}
+async function ativarSync(pw){
+  if(!cfgRemoto) return;
+  try{
+    const token = await decifra(cfgRemoto.enc, pw);
+    localStorage.setItem("ac_cfg", JSON.stringify({owner:cfgRemoto.owner, repo:cfgRemoto.repo, branch:cfgRemoto.branch||"main", token}));
+  }catch(_){ toast("Não foi possível ativar o salvamento no GitHub"); }
+}
+const apiUrl = () => `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
+const hdr = extra => ({ Authorization:`Bearer ${cfg.token}`, Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...extra });
+async function ghGet(){
+  const u = `${apiUrl()}?ref=${encodeURIComponent(cfg.branch)}&_=${Date.now()}`;
+  const res = await fetch(u,{headers:hdr()});
+  if(res.status===404) return null;
+  if(!res.ok) throw new Error("GET "+res.status);
+  const j = await res.json();
+  let txt;
+  if(j.content) txt = b64Txt(j.content);
+  else { const raw = await fetch(u,{headers:hdr({Accept:"application/vnd.github.raw+json"})}); txt = await raw.text(); }
+  return { sha:j.sha, data:JSON.parse(txt) };
+}
+let syncing = false, sujo = false;
+async function syncNow(){
+  if(!cfg) return;
+  if(syncing){ sujo = true; return; }
+  syncing = true; setSt("Sincronizando…");
+  try{
+    for(let t=0; t<3; t++){
+      const r = await ghGet();
+      if(r) db = { ...mergeDB(r.data, db) };
+      saveLocal(); renderAll();
+      if(r && JSON.stringify(mergeDB(r.data,r.data)) === JSON.stringify(db)){ setSt("Salvo no GitHub ✓","ok"); return; }
+      const body = { message:`Atualização de dados (${ip||"IP desconhecido"})`, content:txtB64(JSON.stringify(db,null,1)), branch:cfg.branch };
+      if(r) body.sha = r.sha;
+      const res = await fetch(apiUrl(),{method:"PUT",headers:hdr({"Content-Type":"application/json"}),body:JSON.stringify(body)});
+      if(res.ok){ setSt("Salvo no GitHub ✓","ok"); return; }
+      if(res.status===409 || res.status===422) continue;
+      throw new Error("PUT "+res.status);
+    }
+    setSt("Conflito, tentando de novo…","err"); sujo = true;
+  }catch(e){
+    setSt(/40[13]/.test(String(e.message)) ? "Erro: token sem permissão" : "Erro ao sincronizar","err");
+  }finally{
+    syncing = false; if(sujo){ sujo = false; setTimeout(syncNow,3000); }
+  }
+}
+function agendaPush(){ clearTimeout(agendaPush.t); if(cfg) agendaPush.t = setTimeout(syncNow,1200); }
+function iniciarSync(){
+  cfg = lerCfgLocal();
+  if(!cfg){ setSt(cfgRemoto ? "Sem sincronização" : "Só neste navegador","err"); return; }
+  syncNow();
+  if(!iniciarSync.t) iniciarSync.t = setInterval(()=>{ if(cfg && !document.hidden) syncNow(); }, 60000);
+}
+if(location.hostname.endsWith(".github.io")){
+  $("gUser").value = location.hostname.split(".")[0];
+  const seg = location.pathname.split("/")[1];
+  $("gRepo").value = (!seg || seg.includes(".")) ? location.hostname : seg;
+}
+$("gGen").onclick = async () => {
+  const o=$("gUser").value.trim(), r=$("gRepo").value.trim(), b=$("gBranch").value.trim()||"main", t=$("gToken").value.trim(), pw=$("gPw").value;
+  const err = m => { $("gErr").textContent = m; };
+  if(!o||!r||!t||!pw){ err("Preencha usuário, repositório, token e senha."); return; }
+  if(await sha(pw) !== HASH){ err("Senha do site incorreta."); return; }
+  const conf = { owner:o, repo:r, branch:b, enc: await cifra(t,pw) };
+  localStorage.setItem("ac_cfg", JSON.stringify({owner:o,repo:r,branch:b,token:t}));
+  baixar("config.json", JSON.stringify(conf,null,2), "application/json");
+  err(""); $("gToken").value = $("gPw").value = "";
+  log("Configurou sincronização", `${o}/${r} (${b})`); iniciarSync();
+  toast("Suba o config.json no repositório");
+};
+
+// Acesso: pede senha na primeira tela; só pede de novo se o IP mudar
+function entrar(){
+  $("gate").classList.add("hide"); $("app").classList.remove("hide");
+  $("meuIp").textContent = ip || "desconhecido"; $("rHora").value = nowLocal(); pintaHora();
+  renderM(); renderR(); renderH(); iniciarSync();
+}
+function pedirSenha(msg){
+  $("gateMsg").textContent = msg || "Digite a senha para entrar.";
+  $("gateForm").classList.remove("hide"); $("pw").focus();
+}
+$("gateForm").onsubmit = async e => {
+  e.preventDefault();
+  if(!(window.crypto && crypto.subtle)){ $("pwErr").textContent = "Abra o site pelo link https (GitHub Pages)."; return; }
+  const senha = $("pw").value;
+  if(await sha(senha) === HASH){
+    await ativarSync(senha);
+    if(ip) localStorage.setItem(AUTH, JSON.stringify({ip}));
+    sessionStorage.setItem("ac_ok","1");
+    $("pw").value=""; $("pwErr").textContent="";
+    log("Login", "entrou com a senha"); entrar();
+  } else {
+    $("pwErr").textContent = "Senha incorreta."; log("Senha incorreta", "tentativa de acesso"); $("pw").select();
+  }
+};
+$("sair").onclick = async () => {
+  log("Logout"); try{ await syncNow(); }catch(_){}
+  localStorage.removeItem(AUTH); localStorage.removeItem("ac_cfg"); sessionStorage.removeItem("ac_ok"); cfg = null;
+  $("app").classList.add("hide"); $("gate").classList.remove("hide"); pedirSenha();
+};
+(async () => {
+  ip = await descobrirIp();
+  cfgRemoto = await lerConfigRemoto();
+  let salvo = null; try{ salvo = JSON.parse(localStorage.getItem(AUTH)); }catch(_){}
+  if(ip && salvo && salvo.ip === ip){
+    if(cfgRemoto && !lerCfgLocal()){ pedirSenha("Digite a senha uma vez para ativar o salvamento no GitHub."); return; }
+    sessionStorage.setItem("ac_ok","1"); entrar(); return;
+  }
+  if(!ip && sessionStorage.getItem("ac_ok")==="1"){ entrar(); return; }
+  if(salvo && ip && salvo.ip !== ip){ localStorage.removeItem(AUTH); localStorage.removeItem("ac_cfg"); log("IP alterado", `de ${salvo.ip} para ${ip}`); pedirSenha("Seu IP mudou. Digite a senha novamente."); return; }
+  pedirSenha();
+})();
+</script>
+</body>
+</html>
