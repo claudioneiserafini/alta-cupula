@@ -17,7 +17,7 @@ button,input,select{font:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 16px;border-radius:8px;cursor:pointer}
+nav button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--muted);padding:9px 16px;border-radius:8px;cursor:pointer}
 nav button.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
 .who{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
 .who b{color:var(--text);font-family:ui-monospace,Menlo,monospace;font-weight:400}
@@ -26,15 +26,18 @@ h2{margin:0 0 12px;font-size:1.15rem}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
 input,select{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;width:100%}
-.btn{background:linear-gradient(#f0202f,#b90c19);color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#f0202f,#b90c19);color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:600;cursor:pointer}
 .btn.ghost{background:none;color:var(--text);border:1px solid var(--line);font-weight:400}
 .btn.sm{padding:6px 12px;font-size:.85rem}
-.icon{background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 8px;cursor:pointer}
+.icon{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 8px;cursor:pointer}
 .icon:hover{border-color:var(--red)}
-.icon.del:hover{border-color:var(--danger);color:var(--danger)}
+.icon.del{color:#ff7b7b;border-color:#6b1a1f}
+.icon.del:hover{border-color:var(--danger);color:var(--danger);background:#2a0f13}
+.icon svg{width:18px;height:18px}
+.icon:has(svg:only-child){padding:8px}
 .icon.done{border-color:var(--ok);color:var(--ok)}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
+table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:600;font-size:.85rem}
 .num{text-align:right;font-variant-numeric:tabular-nums}
@@ -47,16 +50,149 @@ tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
 .hide{display:none!important}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#2a0f13;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;font-size:.9rem;color:var(--text)}
-.chip button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px;font-size:1rem;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#2a0f13;border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 4px;font-size:.9rem}
+.chip.ro{padding:3px 12px 3px 4px}
+.chip button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 2px;font-size:.95rem;line-height:1}
 .chip button:hover{color:var(--danger)}
-.chip.ro{padding:3px 12px}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:.75rem;font-weight:600;flex:none}
 .players{grid-column:1/-1}
-.players .add{display:flex;gap:8px}
-.players .chips{margin-top:8px;min-height:6px}
+.lbl{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.hint{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
+.pickwrap{position:relative;display:block}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:46px;cursor:text}
+.tagbox:focus-within,.pickwrap>input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,18,33,.18)}
+.tagbox input{flex:1;min-width:170px;width:auto;border:0;background:transparent;padding:6px 4px;outline:none}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#1b0e11;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.6);max-height:260px;overflow:auto;padding:4px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.opt small{margin-left:auto;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.opt.on,.opt:hover{background:#3a1319}
+.grp{min-width:0}
+.ctl{position:relative;display:flex;gap:8px;align-items:stretch}
+.ctl input{flex:1;min-width:0;height:44px}
+.cm{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px;cursor:pointer;color:inherit}
+.cm:hover{border-color:var(--red)}
+.cm .car{font-size:.7rem;color:var(--muted)}
+.cmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:190px;background:#1b0e11;border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.cmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.cmenu button:hover,.cmenu button.on{background:#3a1319}
+.cmenu small{margin-left:auto;color:var(--muted)}
+.lbl em{font-style:normal;color:var(--text);margin-left:6px}
+.cv{color:#3fcf6d}.cr{color:#a36bff}.cd{color:#f0b73a}
+.ic{display:inline-flex}.ic svg{width:20px;height:20px}
+.qd .ic svg{width:16px;height:16px}
+.when{min-width:0}
+.whenrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative}
+.horatxt{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whenrow input.vh{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;margin:0;border:0;min-height:0;overflow:hidden;clip-path:inset(50%)}
+.whenrow input{flex:1;min-width:0}
+input:disabled{opacity:.75}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none;height:42px;box-sizing:border-box}
+.seg button{background:none;border:0;color:var(--muted);padding:0 12px;height:100%;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--red);color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot.v{background:#3fcf6d}.dot.r{background:#a36bff}.dot.d{background:#f0b73a}
+.qd{display:inline-flex;align-items:center;gap:5px;margin-left:12px}
+.qd:first-child{margin-left:0}
+input[type="datetime-local"]{-webkit-appearance:none;appearance:none;min-height:42px;font-family:inherit;color:var(--text);background:var(--bg);color-scheme:dark}
+input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+input[type="datetime-local"]::-webkit-datetime-edit{padding:0}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator{background:none;filter:invert(.75);cursor:pointer;opacity:.9;padding:2px;margin-left:4px}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator{display:none}
+.cal{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--red);background:#2a0f13;color:#fff;cursor:pointer;padding:0}
+.cal svg{width:22px;height:22px}
+.cal.pisca{animation:pisca 1s ease-in-out infinite}
+@keyframes pisca{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(225,18,33,.75)}50%{opacity:.4;box-shadow:0 0 0 7px rgba(225,18,33,0)}}
+@media (prefers-reduced-motion:reduce){.cal.pisca{animation:none;box-shadow:0 0 0 3px rgba(225,18,33,.55)}}
+input[type="datetime-local"]:enabled{border-color:var(--red)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#04200e;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.rk-bar{height:8px;min-width:120px;border-radius:99px;background:#2a0f13;overflow:hidden}
+.rk-bar i{display:block;height:100%;background:var(--red)}
+.pos{font-weight:700;width:2.2em}
+.sub{color:var(--muted);font-size:.8rem;margin-left:6px}
+.nr{display:flex;flex-direction:column;gap:20px}
+.nr .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+.nr label input,.nr .pickwrap>input{height:44px}
+.nr .hint{margin:0;min-height:1.2em}
+.nr label .hint{margin-top:2px}
+.itembox{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0;min-width:0}
+.itembox legend{padding:0 8px;color:var(--muted);font-size:.85rem}
+.itembox .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.itembox>.hint{margin-top:12px}
+.nr .foot{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.nr .foot .btn{min-width:210px;height:44px}
+@media (max-width:560px){.nr .foot .btn{width:100%}}
+.lnk{background:none;border:0;color:#ff4a56;text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;width:100%;resize:none;font-family:ui-monospace,Menlo,monospace}
+.dados{max-width:640px;margin:0 auto}
+.dcard{text-align:center;padding:24px 22px}
+.dcard h2{margin-bottom:6px}
+.dcard .hint{max-width:46ch;margin:0 auto 16px}
+.dcard .actions{justify-content:center}
+.dico{width:46px;height:46px;border-radius:50%;background:#2a0f13;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 10px;font-size:1.25rem}
+.pbtn{display:flex;align-items:center;gap:8px;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;background:linear-gradient(#f0202f,#b90c19);color:#fff;border:0;padding:16px 9px;border-radius:12px 0 0 12px;cursor:pointer;font-weight:600;writing-mode:vertical-rl;box-shadow:0 0 18px rgba(225,18,33,.4)}
+.pov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50}
+.pdrawer{position:fixed;top:0;right:0;height:100%;width:min(370px,92vw);background:var(--panel);border-left:1px solid var(--line);z-index:60;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.pdrawer.open{transform:none;visibility:visible;transition:transform .25s}
+@media (prefers-reduced-motion:reduce){.pdrawer,.pdrawer.open{transition:none}}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.phead h2{margin:0}
+.pgrp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.pgrp h3{margin:0 0 10px;font-size:.95rem;color:var(--muted);font-weight:600}
+.prow{display:grid;grid-template-columns:105px 1fr 82px;align-items:center;gap:8px;margin-bottom:8px;color:var(--text);font-size:.9rem;flex-direction:row}
+.prow:last-child{margin-bottom:0}
+.pn{display:flex;align-items:center;gap:8px}
+.prow input{height:40px}
+.prow small{color:var(--muted);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tot{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2a0f13;border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.tot span{display:flex;flex-direction:column;color:var(--text)}
+.tot small{color:var(--muted);font-size:.8rem}
+.tot b{font-size:1.5rem;color:#ff4a56;font-variant-numeric:tabular-nums}
+.btn.danger{background:linear-gradient(#ff5d5d,#b30e0e)}
+.perigo{border-color:#6b1a1f}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:90;padding:16px}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:380px;width:100%}
+.mbox h2{margin-top:0}
+.i{display:inline-flex;vertical-align:middle;flex:none}
+.i svg{width:1.15em;height:1.15em}
+.dico .i svg{width:22px;height:22px}
+.tbl{table-layout:fixed;min-width:0;font-size:.92rem}
+.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere;padding:12px 10px;vertical-align:middle}
+.tbl thead th{background:#1b0e11;border-bottom:2px solid var(--line);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.tbl td+td,.tbl th+th{border-left:1px solid #2a1014}
+.tbl tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.tbl tbody tr:hover{background:#2a0f13}
+.tbl tfoot td{background:#1b0e11;border-top:2px solid var(--line)}
+.th{display:flex;align-items:center;gap:7px}
+.th.num,.num .th{justify-content:flex-end}
+.itcell{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.itcell .qd{margin-left:0}
+.tt b{color:#ff4a56}
+.hr{line-height:1.25}
+.dt,.tm{display:block}
+.tm{color:var(--muted);font-size:.8rem}
+.ac{text-align:right}
+.ac .icon{margin-left:6px}
+.bt{display:none}
+.mico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#2a0f13;border:1px solid var(--line);color:#fff}
+.mico .i svg{width:26px;height:26px}
+.mico.perigo{background:#3a1015;border-color:#8a2530;color:#ff7b7b}
+.mbox{text-align:center}
+.mbox .mtxt{white-space:pre-line;color:var(--muted);margin:0 0 16px;font-size:.92rem}
+.mbox .actions{justify-content:center}
+@media (max-width:760px){
+  .tbl,.tbl tbody,.tbl tfoot,.tbl tr{display:block;width:100%}
+  .tbl colgroup,.tbl thead{display:none}
+  .tbl tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0;background:#150c0e!important}
+  .tbl td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0!important;padding:8px 14px;text-align:right}
+  .tbl td::before{content:attr(data-l);color:var(--muted);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;text-align:left;flex:none}
+  .tbl td.ac{justify-content:flex-end}
+  .tbl td.ac::before{content:none}
+  .tbl .itcell{align-items:flex-end}
+  .dt,.tm{display:inline;margin-left:6px}
+  .bt{display:inline}
+}
 </style>
 </head>
 <body>
@@ -79,41 +215,53 @@ tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
   <div id="app" class="hide">
     <div class="bar">
       <nav>
-        <button data-tab="registros" class="on">Registros</button>
-        <button data-tab="membros">Membros</button>
-        <button data-tab="historico">Histórico</button>
-        <button data-tab="dados">Dados</button>
+        <button data-tab="registros" class="on"><i class="i" data-i="list"></i>Registros</button>
+        <button data-tab="membros"><i class="i" data-i="users"></i>Membros</button>
+        <button data-tab="rank"><i class="i" data-i="trophy"></i>Rank</button>
+        <button data-tab="historico"><i class="i" data-i="clock"></i>Histórico</button>
+        <button data-tab="dados"><i class="i" data-i="db"></i>Dados</button>
       </nav>
-      <div class="who"><span id="syncSt" style="font-size:.8rem"></span> IP <b id="meuIp">—</b><button class="btn ghost sm" id="sair">Sair</button></div>
+      <div class="who">IP <b id="meuIp">—</b><button class="btn ghost sm" id="sair"><i class="i" data-i="logout"></i>Sair</button></div>
     </div>
 
     <!-- REGISTROS -->
     <section id="t-registros">
       <div class="panel">
-        <h2>Novo registro</h2>
-        <div class="form">
+        <h2><i class="i" data-i="plus"></i> Novo registro</h2>
+        <div class="nr">
           <div class="players">
-            <label for="rPlayer">Players da entrega (adicione quantos quiser)</label>
-            <div class="add"><input id="rPlayer" list="dlM" placeholder="Escolha um membro ou digite um nome e aperte Enter">
-              <button type="button" class="btn ghost" id="pAdd">+ Adicionar</button></div>
-            <div class="chips" id="pChips"></div>
+            <span class="lbl">Players da entrega</span>
+            <div class="pickwrap">
+              <div class="tagbox" id="tagbox"><span id="pChips" style="display:contents"></span>
+                <input id="rPlayer" placeholder="Buscar membro ou digitar nome…" autocomplete="off"></div>
+              <div class="sugg hide" id="suggP"></div>
+            </div>
+            <p class="hint" style="margin-top:6px">Clique em um membro da lista (ou digite e aperte Enter). Pode adicionar quantos quiser.</p>
           </div>
-          <label>Valor<input id="rValor" type="number" min="0" step="any" placeholder="0"></label>
-          <label>Item reagente<input id="rReag" type="number" min="0" step="any" placeholder="Qtd"></label>
-          <label>Item maconha<input id="rMac" type="number" min="0" step="any" placeholder="Qtd"></label>
-          <label>Entregue a quem<input id="rQuem" list="dlM" placeholder="Nome"></label>
-          <label>Horário<input id="rHora" type="datetime-local"></label>
-          <button class="btn" id="rAdd">Salvar registro</button>
+          <div class="duo">
+            <label>Entregue a quem<span class="pickwrap"><input id="rQuem" placeholder="Buscar membro" autocomplete="off"><div class="sugg hide" id="suggQ"></div></span><span class="hint">Escolha um membro ou digite o nome</span></label>
+            <label>Valor em dinheiro<input id="rValor" inputmode="text" autocomplete="off" placeholder="Ex.: 1k, 1m350k, 25000 (opcional)"><span class="hint" id="vHint"></span><span class="hint" id="vItens"></span></label>
+          </div>
+          <fieldset class="itembox">
+            <legend>Itens da entrega</legend>
+            <div class="items" id="itemGroups"></div>
+            <p class="hint">Escolha a cor no botão e digite a quantidade. Os itens são somados automaticamente ao valor em dinheiro, pelos preços do menu <b>Preços</b> (lateral direita).</p>
+          </fieldset>
+          <div class="tot" id="vTotal" aria-live="polite"></div>
+          <div class="foot">
+            <div class="when"><span class="lbl">Data e horário</span><div class="whenrow"><div class="seg"><button type="button" data-w="agora" class="on">Agora</button><button type="button" data-w="escolher">Escolher</button></div><button type="button" class="cal hide" id="calBtn" aria-label="Escolher data e horário" title="Escolher data e horário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input id="rHora" class="vh" type="datetime-local" disabled aria-label="Data e horário" tabindex="-1"></div></div>
+            <button class="btn" id="rAdd"><i class="i" data-i="check"></i>Salvar registro</button>
+          </div>
         </div>
-        <datalist id="dlM"></datalist>
       </div>
       <div class="panel">
-        <div class="row"><h2 style="margin:0">Registros (<span id="rCount">0</span>)</h2>
+        <div class="row"><h2 style="margin:0"><i class="i" data-i="list"></i> Registros (<span id="rCount">0</span>)</h2>
           <input id="rBusca" placeholder="Buscar" style="max-width:220px"></div>
-        <div class="scroll"><table>
-          <thead><tr><th>Players</th><th class="num">Valor</th><th class="num">Reagente</th><th class="num">Maconha</th><th>Entregue a</th><th>Horário</th><th>Criado por IP</th><th></th></tr></thead>
+        <div class="scroll"><table class="tbl">
+          <colgroup><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:11%"><col style="width:8%"><col style="width:6%"></colgroup>
+          <thead><tr><th><span class="th"><i class="i" data-i="users"></i>Players</span></th><th class="num"><span class="th num"><i class="i" data-i="coin"></i>Valor</span></th><th class="num"><span class="th num"><i class="i" data-i="reag"></i>Reagente</span></th><th class="num"><span class="th num"><i class="i" data-i="mac"></i>Maconha</span></th><th class="num"><span class="th num"><i class="i" data-i="chave"></i>Chaves</span></th><th class="num"><span class="th num"><i class="i" data-i="sigma"></i>Total</span></th><th><span class="th"><i class="i" data-i="send"></i>Entregue a</span></th><th><span class="th"><i class="i" data-i="clock"></i>Horário</span></th><th></th></tr></thead>
           <tbody id="rBody"></tbody>
-          <tfoot><tr><td>Total</td><td class="num" id="tV">0</td><td class="num" id="tR">0</td><td class="num" id="tM">0</td><td colspan="4"></td></tr></tfoot>
+          <tfoot><tr><td><b>Total</b></td><td class="num" data-l="Valor" id="tV">0</td><td class="num" data-l="Reagente" id="tR">0</td><td class="num" data-l="Maconha" id="tM">0</td><td class="num" data-l="Chaves" id="tC">0</td><td class="num" data-l="Total" id="tTot">0</td><td colspan="3"></td></tr></tfoot>
         </table></div>
         <p class="empty hide" id="rEmpty">Nenhum registro ainda.</p>
       </div>
@@ -122,31 +270,57 @@ tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
     <!-- MEMBROS -->
     <section id="t-membros" class="hide">
       <div class="panel">
-        <h2>Adicionar membro</h2>
+        <h2><i class="i" data-i="users"></i> Adicionar membro</h2>
         <div class="form">
           <label>Nome do jogador<input id="mNome" placeholder="Ex.: Fulano"></label>
           <label>ID do jogador<input id="mId" placeholder="Ex.: 123456789"></label>
-          <button class="btn" id="mAdd">Adicionar membro</button>
+          <button class="btn" id="mAdd"><i class="i" data-i="plus"></i>Adicionar membro</button>
         </div>
       </div>
       <div class="panel">
-        <div class="row"><h2 style="margin:0">Membros (<span id="mCount">0</span>)</h2>
+        <div class="row"><h2 style="margin:0"><i class="i" data-i="users"></i> Membros (<span id="mCount">0</span>)</h2>
           <input id="mBusca" placeholder="Buscar membro" style="max-width:220px"></div>
-        <div class="scroll"><table>
-          <thead><tr><th>Nome</th><th>ID</th><th>Criado por IP</th><th></th></tr></thead>
+        <div class="scroll"><table class="tbl">
+          <colgroup><col style="width:36%"><col style="width:28%"><col style="width:36%"></colgroup>
+          <thead><tr><th><span class="th"><i class="i" data-i="user"></i>Nome</span></th><th><span class="th"><i class="i" data-i="hash"></i>ID</span></th><th></th></tr></thead>
           <tbody id="mBody"></tbody>
         </table></div>
         <p class="empty hide" id="mEmpty">Nenhum membro ainda. Adicione o primeiro acima.</p>
       </div>
     </section>
 
+    <!-- RANK -->
+    <section id="t-rank" class="hide">
+      <div class="panel">
+        <div class="row" style="margin-bottom:6px"><h2 style="margin:0"><i class="i" data-i="trophy"></i> Rank de contribuição</h2><button class="btn ghost sm" id="kCopiar"><i class="i" data-i="copy"></i>Copiar rank</button></div>
+        <p class="hint" style="margin:0 0 12px">Cada registro vale o dinheiro entregue mais o valor dos itens (pelos preços do menu Preços) e é dividido igualmente entre os players da entrega. Ex.: 1m entre 3 players vale 333k para cada um.</p>
+        <div class="scroll"><table class="tbl">
+          <colgroup><col style="width:11%"><col style="width:31%"><col style="width:14%"><col style="width:25%"><col style="width:19%"></colgroup>
+          <thead><tr><th><span class="th"><i class="i" data-i="hash"></i>#</span></th><th><span class="th"><i class="i" data-i="user"></i>Player</span></th><th class="num"><span class="th num"><i class="i" data-i="box"></i>Entregas</span></th><th class="num"><span class="th num"><i class="i" data-i="coin"></i>Contribuição</span></th><th><span class="th"><i class="i" data-i="pie"></i>% do total</span></th></tr></thead>
+          <tbody id="kBody"></tbody>
+          <tfoot><tr><td></td><td><b>Total</b></td><td class="num" data-l="Entregas" id="kE">0</td><td class="num" data-l="Contribuição" id="kT">0</td><td></td></tr></tfoot>
+        </table></div>
+        <p class="empty hide" id="kEmpty">Ainda não há registros para montar o rank.</p>
+      </div>
+      <div class="panel">
+        <h2><i class="i" data-i="tag"></i> Critérios de pontuação</h2>
+        <p class="hint" style="margin:0 0 12px">Valor considerado por item. Para alterar, abra o menu <b>Preços</b>.</p>
+        <div class="scroll"><table class="tbl">
+          <colgroup><col style="width:60%"><col style="width:40%"></colgroup>
+          <thead><tr><th><span class="th"><i class="i" data-i="tag"></i>Item</span></th><th class="num"><span class="th num"><i class="i" data-i="coin"></i>Valor considerado</span></th></tr></thead>
+          <tbody id="kCrit"></tbody>
+        </table></div>
+      </div>
+    </section>
+
     <!-- HISTÓRICO -->
     <section id="t-historico" class="hide">
       <div class="panel">
-        <div class="row"><h2 style="margin:0">Histórico de alterações (<span id="hCount">0</span>)</h2>
-          <input id="hBusca" placeholder="Buscar por IP ou ação" style="max-width:240px"></div>
-        <div class="scroll"><table>
-          <thead><tr><th>Data e hora</th><th>IP</th><th>Ação</th><th>Detalhe</th></tr></thead>
+        <div class="row"><h2 style="margin:0"><i class="i" data-i="clock"></i> Histórico de alterações (<span id="hCount">0</span>)</h2>
+          <div class="actions"><button class="btn ghost sm" id="hLink"><i class="i" data-i="link"></i>Copiar link do histórico</button><input id="hBusca" placeholder="Buscar por IP ou ação" style="max-width:240px"></div></div>
+        <div class="scroll"><table class="tbl">
+          <colgroup><col style="width:15%"><col style="width:14%"><col style="width:19%"><col style="width:52%"></colgroup>
+          <thead><tr><th><span class="th"><i class="i" data-i="clock"></i>Data e hora</span></th><th><span class="th"><i class="i" data-i="globe"></i>IP</span></th><th><span class="th"><i class="i" data-i="bolt"></i>Ação</span></th><th><span class="th"><i class="i" data-i="file"></i>Detalhe</span></th></tr></thead>
           <tbody id="hBody"></tbody>
         </table></div>
         <p class="empty hide" id="hEmpty">Nenhuma alteração registrada.</p>
@@ -155,17 +329,61 @@ tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
 
     <!-- DADOS -->
     <section id="t-dados" class="hide">
-      <div class="panel">
-        <h2>Exportar e backup</h2>
-        <p style="color:var(--muted);margin-top:0">O backup inclui membros, registros e histórico. Use para guardar ou passar os dados para outro navegador.</p>
-        <div class="actions">
-          <button class="btn ghost" id="csv">Exportar registros (CSV)</button>
-          <button class="btn ghost" id="bkp">Baixar backup (JSON)</button>
-          <button class="btn ghost" id="imp">Importar backup</button>
-          <input type="file" id="file" accept="application/json" class="hide">
+      <div class="dados">
+        <div class="panel dcard">
+          <div class="dico" aria-hidden="true"><i class="i" data-i="link"></i></div>
+          <h2>Compartilhar por link</h2>
+          <p class="hint">Os dados ficam só neste navegador. O link leva membros, registros, histórico e preços dentro dele. Quem abrir entra com a senha e escolhe mesclar com os próprios dados. Nada é enviado para servidor.</p>
+          <div class="actions"><button class="btn" id="lGer"><i class="i" data-i="link"></i>Gerar e copiar link</button></div>
+          <textarea id="lOut" readonly rows="3" class="hide" style="margin-top:14px" aria-label="Link gerado"></textarea>
+          <p class="hint" id="lInfo" style="margin:10px auto 0"></p>
+        </div>
+        <div class="panel dcard">
+          <div class="dico" aria-hidden="true"><i class="i" data-i="db"></i></div>
+          <h2>Backup</h2>
+          <p class="hint">Guarde uma cópia em arquivo ou passe tudo para outro navegador.</p>
+          <div class="actions">
+            <button class="btn ghost" id="bkp"><i class="i" data-i="download"></i>Baixar backup (JSON)</button>
+            <button class="btn ghost" id="imp"><i class="i" data-i="upload"></i>Importar backup</button>
+            <input type="file" id="file" accept="application/json" class="hide">
+          </div>
+        </div>
+        <div class="panel dcard perigo">
+          <div class="dico" aria-hidden="true"><i class="i" data-i="alert"></i></div>
+          <h2>Zerar tudo</h2>
+          <p class="hint">Apaga membros, registros e histórico deste navegador e volta os preços ao padrão. Pede confirmação e a senha do site. Um backup é baixado automaticamente antes.</p>
+          <div class="actions"><button class="btn danger" id="zAbrir"><i class="i" data-i="trash"></i>Zerar tudo</button></div>
         </div>
       </div>
     </section>
+
+    <!-- PREÇOS (menu lateral) -->
+    <button type="button" class="pbtn" id="pAbrir" aria-controls="pDrawer" aria-expanded="false"><i class="i" data-i="tag"></i>Preços</button>
+    <div class="pov hide" id="pOv"></div>
+    <div class="modal hide" id="zModal" role="dialog" aria-modal="true" aria-labelledby="zTit">
+      <form class="mbox" id="zForm">
+        <div class="mico perigo"><i class="i" data-i="lock"></i></div>
+        <h2 id="zTit">Confirmar com a senha</h2>
+        <p class="hint" style="margin:0 0 12px">Digite a senha do site para apagar tudo. Não dá para desfazer.</p>
+        <input id="zPw" type="password" autocomplete="off" placeholder="Senha do site" aria-label="Senha do site">
+        <p class="err" id="zErr"></p>
+        <div class="actions" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn ghost" id="zCancel">Cancelar</button><button type="submit" class="btn danger"><i class="i" data-i="trash"></i>Apagar tudo</button></div>
+      </form>
+    </div>
+    <aside class="pdrawer" id="pDrawer" aria-label="Valor dos itens">
+      <div class="phead"><h2>Valor dos itens</h2><button type="button" class="icon" id="pFechar" aria-label="Fechar"><i class="i" data-i="x"></i></button></div>
+      <p class="hint" style="margin:0">Defina quanto vale cada unidade. Aceita 500, 500k ou 1m. Os itens de cada registro são somados automaticamente ao valor em dinheiro, e esse total é o que vai para o rank.</p>
+      <div id="pCampos"></div>
+      <div class="actions" style="margin-top:16px"><button type="button" class="btn ghost sm" id="pPadrao"><i class="i" data-i="undo"></i>Restaurar preços padrão</button></div>
+    </aside>
+  </div>
+</div>
+<div class="modal hide" id="cModal" role="dialog" aria-modal="true" aria-labelledby="cTit">
+  <div class="mbox">
+    <div class="mico" id="cIco"></div>
+    <h2 id="cTit"></h2>
+    <p class="mtxt" id="cTxt"></p>
+    <div class="actions"><button type="button" class="btn ghost" id="cNao">Cancelar</button><button type="button" class="btn" id="cSim">Confirmar</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -175,22 +393,89 @@ tfoot td{font-weight:800;color:#ff4a56;border-bottom:0}
 const HASH = "8e0b0a74facf5366cc5a986f593f1dd382efb2f9e9a2d3b141ecb1759715d9a4";
 const K = "altacupula_v2", AUTH = "ac_auth";
 const $ = id => document.getElementById(id);
-let db = { membros: [], registros: [], historico: [] };
+let db = { membros: [], registros: [], historico: [], apagados: [] };
 let ip = null;
 
-try { const s = JSON.parse(localStorage.getItem(K)); if (s && Array.isArray(s.membros) && Array.isArray(s.registros)) db = { historico: [], ...s }; } catch(e){}
-const cache = () => { try { localStorage.setItem(K, JSON.stringify(db)); } catch(e){ toast("Não foi possível salvar no navegador"); } };
-const save = () => { cache(); agendarPush(); };
+try { const s = JSON.parse(localStorage.getItem(K)); if (s && Array.isArray(s.membros) && Array.isArray(s.registros)) db = { historico: [], apagados: [], ...s }; } catch(e){}
+const saveLocal = () => { try { localStorage.setItem(K, JSON.stringify(db)); } catch(e){ toast("Não foi possível salvar no navegador"); } };
+const save = saveLocal;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = n => Number(n||0).toLocaleString("pt-BR");
+// Aceita "1m350k", "2,5m", "500k", "1m", "25000", "1.500"  (k = mil, m/mi/kk = milhão)
+function parseValor(t){
+  t = String(t||"").toLowerCase().replace(/\s|r\$/g,"");
+  if(!t) return 0;
+  let v;
+  if(/[mk]/.test(t)){
+    let tot = 0;
+    const sobra = t.replace(/(\d+(?:[.,]\d+)?)(mi|kk|m|k)/g, (_,n,u)=>{ tot += parseFloat(n.replace(",",".")) * (u==="k" ? 1e3 : 1e6); return ""; });
+    v = sobra==="" ? tot : NaN;
+  } else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) v = parseFloat(t.replace(/\./g,"").replace(",","."));
+  else if(/^\d+([.,]\d+)?$/.test(t)) v = parseFloat(t.replace(",","."));
+  else v = NaN;
+  return isNaN(v) || v<0 ? NaN : Math.round(v*100)/100;
+}
 const fmtH = iso => { const d=new Date(iso); return isNaN(d) ? "" : d.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}); };
 const nowLocal = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
 function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),1600); }
 
+// ---- Ícones ----
+const svgI = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO = {
+  list:svgI('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+  users:svgI('<path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  user:svgI('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  trophy:svgI('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  clock:svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  db:svgI('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
+  link:svgI('<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>'),
+  download:svgI('<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'),
+  upload:svgI('<path d="M12 15V3M7 8l5-5 5 5M4 21h16"/>'),
+  trash:svgI('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>'),
+  plus:svgI('<path d="M12 5v14M5 12h14"/>'),
+  check:svgI('<path d="M5 13l4 4L19 7"/>'),
+  alert:svgI('<path d="M12 3L2 21h20L12 3zM12 10v5M12 18h.01"/>'),
+  info:svgI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+  copy:svgI('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
+  coin:svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1-1.3-1.8-3-1.8s-3 .8-3 1.9c0 2.4 6 1.2 6 3.8 0 1.1-1.3 1.9-3 1.9s-3-.9-3-1.9"/>'),
+  sigma:svgI('<path d="M18 5H6l6 7-6 7h12"/>'),
+  tag:svgI('<path d="M3 12V3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.2"/>'),
+  lock:svgI('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  send:svgI('<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/>'),
+  globe:svgI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  bolt:svgI('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'),
+  file:svgI('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/>'),
+  hash:svgI('<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>'),
+  box:svgI('<path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/>'),
+  pie:svgI('<path d="M21 12A9 9 0 1 1 12 3v9h9z"/>'),
+  undo:svgI('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>'),
+  logout:svgI('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
+  x:svgI('<path d="M6 6l12 12M18 6L6 18"/>')
+};
+const fmtD = iso => { const d=new Date(iso); return isNaN(d) ? "—" : `<span class="dt">${d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"})}</span><span class="tm">${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`; };
+async function copiarTxt(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(_){ try{ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; }catch(__){ return false; } }
+}
+// ---- Popup de confirmação (substitui o confirm do navegador) ----
+function confirmar({ titulo, texto="", ok="Confirmar", cancelar="Cancelar", perigo=false, icone }){
+  return new Promise(res => {
+    $("cTit").textContent = titulo; $("cTxt").textContent = texto; $("cTxt").classList.toggle("hide", !texto);
+    $("cIco").innerHTML = ICO[icone || (perigo ? "alert" : "info")]; $("cIco").classList.toggle("perigo", perigo);
+    $("cSim").innerHTML = ok; $("cSim").className = "btn" + (perigo ? " danger" : ""); $("cNao").textContent = cancelar;
+    const kd = e => { if(e.key==="Escape"){ e.stopPropagation(); fim(false); } };
+    const fim = v => { $("cModal").classList.add("hide"); document.removeEventListener("keydown", kd, true); $("cSim").onclick = $("cNao").onclick = $("cModal").onclick = null; res(v); };
+    $("cSim").onclick = () => fim(true); $("cNao").onclick = () => fim(false);
+    $("cModal").onclick = e => { if(e.target===$("cModal")) fim(false); };
+    document.addEventListener("keydown", kd, true);
+    $("cModal").classList.remove("hide"); (perigo ? $("cNao") : $("cSim")).focus();
+  });
+}
+
 // Histórico por IP
 function log(acao, det){
-  db.historico.push({ h:uid(), t:new Date().toISOString(), ip: ip || "desconhecido", acao, det: det || "" });
+  db.historico.push({ t:new Date().toISOString(), ip: ip || "desconhecido", acao, det: det || "" });
   if(db.historico.length > 2000) db.historico = db.historico.slice(-2000);
   save();
 }
@@ -209,12 +494,18 @@ async function descobrirIp(){
 }
 
 // Menus
-document.querySelector("nav").onclick = e => {
-  const b = e.target.closest("[data-tab]"); if(!b) return;
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x===b));
-  ["registros","membros","historico","dados"].forEach(t => $("t-"+t).classList.toggle("hide", t!==b.dataset.tab));
-  if(b.dataset.tab==="historico") renderH();
-};
+const ABAS = ["registros","membros","rank","historico","dados"];
+function abrirAba(t){
+  if(!ABAS.includes(t)) return;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab===t));
+  ABAS.forEach(a => $("t-"+a).classList.toggle("hide", a!==t));
+  if(t==="historico") renderH();
+  if(t==="rank") renderK();
+  syncHora();
+  history.replaceState(null, "", t==="registros" ? location.pathname + location.search : "#"+t);
+}
+document.querySelector("nav").onclick = e => { const b = e.target.closest("[data-tab]"); if(b) abrirAba(b.dataset.tab); };
+window.addEventListener("hashchange", () => { if(!$("app").classList.contains("hide")) processarLink(); });
 
 // Membros
 function renderM(){
@@ -223,12 +514,11 @@ function renderM(){
   $("mCount").textContent = db.membros.length;
   $("mEmpty").classList.toggle("hide", list.length>0);
   $("mBody").innerHTML = list.map(m => `<tr>
-    <td>${esc(m.nome)}</td><td class="mono">${esc(m.id)}</td><td class="mono">${esc(m.ip||"—")}</td>
-    <td style="text-align:right;white-space:nowrap">
-      <button class="icon" data-copy="${esc(m.id)}" aria-label="Copiar ID de ${esc(m.nome)}">⧉ Copiar ID</button>
-      <button class="icon del" data-delm="${m.k}" aria-label="Remover ${esc(m.nome)}">✕</button>
+    <td data-l="Nome">${esc(m.nome)}</td><td class="mono" data-l="ID">${esc(m.id)}</td>
+    <td class="ac">
+      <button class="icon" data-copy="${esc(m.id)}" aria-label="Copiar ID de ${esc(m.nome)}" title="Copiar ID">${ICO.copy}</button>
+      <button class="icon del" data-delm="${m.k}" aria-label="Remover ${esc(m.nome)}" title="Remover membro">${ICO.trash}</button>
     </td></tr>`).join("");
-  $("dlM").innerHTML = db.membros.map(m => `<option value="${esc(m.nome)}">`).join("");
 }
 $("mAdd").onclick = () => {
   const nome = $("mNome").value.trim(), id = $("mId").value.trim();
@@ -243,59 +533,226 @@ $("mBody").onclick = async e => {
   if(c){
     try { await navigator.clipboard.writeText(c.dataset.copy); }
     catch(_){ const t=document.createElement("textarea"); t.value=c.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
-    c.classList.add("done"); c.textContent="✓ Copiado"; toast("ID copiado");
-    setTimeout(()=>{ c.classList.remove("done"); c.textContent="⧉ Copiar ID"; },1200);
+    c.classList.add("done"); c.innerHTML=ICO.check; toast("ID copiado");
+    setTimeout(()=>{ c.classList.remove("done"); c.innerHTML=ICO.copy; },1200);
   }
   if(d){
     const m = db.membros.find(x=>x.k===d.dataset.delm);
-    if(m && confirm("Remover este membro?")){ db.membros = db.membros.filter(x=>x.k!==m.k); log("Membro removido", `${m.nome} (ID ${m.id})`); renderM(); }
+    if(m && await confirmar({ titulo:"Remover este membro?", texto:`${m.nome} (ID ${m.id})`, ok:ICO.trash+" Remover", perigo:true, icone:"trash" })){ db.membros = db.membros.filter(x=>x.k!==m.k); db.apagados.push(m.k); log("Membro removido", `${m.nome} (ID ${m.id})`); renderM(); }
   }
 };
 
 // Registros
+const COLORS = [["v","Verde"],["r","Roxo"],["d","Dourado"]];
+const COR_F = { v:"Verde", r:"Roxa", d:"Dourada" };   // chave e maconha no feminino
+const COR_OK = { reag:["v","r"], mac:["v","r","d"], chave:["v","r","d"] };
+const coresDe = id => COLORS.filter(([c]) => COR_OK[id].includes(c));
+const corNome = (id,c) => id==="reag" ? COLORS.find(x=>x[0]===c)[1] : COR_F[c];
+const Q = x => (x && typeof x==="object") ? {v:+x.v||0,r:+x.r||0,d:+x.d||0,o:+x.o||0} : {v:0,r:0,d:0,o:+x||0};
+const IC = {
+  reag:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v2h-1v5.2l5 8.6c.8 1.4-.2 3.2-1.8 3.2H6.8c-1.6 0-2.6-1.8-1.8-3.2l5-8.6V4H9V2zm2 2v5.8L8.6 14h6.8L13 9.8V4z"/></svg>',
+  mac:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4C10 4 4 9 4 15c0 1.6.5 3 1.3 4.2C7 15 10 12 14 10c-3 3-5 6-6 10 1 .5 2 .8 3 .8 6 0 9-6 9-16.8z"/></svg>',
+  chave:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.65 10A6 6 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a6 6 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>'
+};
+const dots = (q, all, tipo) => {
+  const h = COLORS.filter(([c])=> all ? COR_OK[tipo].includes(c) : q[c]>0).map(([c])=>`<span class="qd" title="${corNome(tipo,c)}"><span class="ic c${c}">${IC[tipo]}</span>${nf(q[c])}</span>`).join("");
+  const tudo = h + (q.o>0 ? `<span class="qd" title="Sem cor">${nf(q.o)}</span>` : "");
+  return tudo ? `<div class="itcell">${tudo}</div>` : "—";
+};
+const somaQ = (list,f) => list.reduce((a,r)=>{ const q=Q(r[f]); for(const k of ["v","r","d","o"]) a[k]+=q[k]; return a; },{v:0,r:0,d:0,o:0});
+const G = { reag:{v:0,r:0,d:0,a:"v"}, mac:{v:0,r:0,d:0,a:"v"}, chave:{v:0,r:0,d:0,a:"v"} };
+const grupo = (id,nome) => `<div class="grp" data-g="${id}"><span class="lbl">${nome}<em id="sum_${id}"></em></span>
+  <div class="ctl"><button type="button" class="cm" aria-haspopup="true" aria-expanded="false" aria-label="Escolher cor de ${nome}"><span class="ci"></span><span class="car">▾</span></button>
+  <div class="cmenu hide">${coresDe(id).map(([c])=>`<button type="button" data-c="${c}"><span class="ic c${c}">${IC[id]}</span>${corNome(id,c)}<small></small></button>`).join("")}</div>
+  <input id="q_${id}" type="number" min="0" step="any" placeholder="Qtd" aria-label="Quantidade de ${nome}"></div></div>`;
+// ---- Preços dos itens (menu lateral) e valor calculado ----
+const PR_ITENS = [["reag","Reagente"],["mac","Maconha"],["chave","Chaves"]];
+const PR_NOME = { reag:"Reagente", mac:"Maconha", chave:"Chave" };
+const preco = (id,c) => +(((db.precos||{})[id]||{})[c]) || 0;
+const PRECOS_PADRAO = {
+  reag:  { v:10000, r:50000 },
+  mac:   { v:30000, r:60000, d:150000 },
+  chave: { v:10000, r:40000, d:80000 }
+};
+function aplicaPadrao(){
+  let mudou = false; db.precos = db.precos || {};
+  if(db.precosV !== 2){          // versão 2: reagente só tem verde e roxo (10k e 50k)
+    const r0 = db.precos.reag || {};
+    db.precos.reag = { v: +r0.v || 10000, r: +r0.r || 50000 };
+    db.precosV = 2; mudou = true;
+  }
+  for(const id in PRECOS_PADRAO){
+    db.precos[id] = db.precos[id] || {};
+    for(const c in PRECOS_PADRAO[id]) if(db.precos[id][c] === undefined){ db.precos[id][c] = PRECOS_PADRAO[id][c]; mudou = true; }
+  }
+  if(mudou) saveLocal();
+}
+aplicaPadrao();
+function totalItens(){ let t=0; for(const [id] of PR_ITENS) for(const [c] of COLORS) t += (G[id][c]||0) * preco(id,c); return Math.round(t*100)/100; }
+function semPreco(){ for(const [id] of PR_ITENS) for(const [c] of COLORS) if(G[id][c]>0 && !preco(id,c)) return true; return false; }
+function atualizaTotal(){
+  const t = $("rValor").value.trim(), v = t ? parseValor(t) : 0, it = totalItens();
+  $("vHint").textContent = !t ? "" : isNaN(v) ? "Valor inválido (ex.: 1k, 1m350k, 25000)" : "= " + nf(v);
+  $("vItens").textContent = semPreco() ? "Tem item sem preço: defina em Preços." : "";
+  $("vTotal").innerHTML = `<span>Total do registro (vai para o rank)<small>${isNaN(v) ? "valor inválido" : `dinheiro ${nf(v)} + itens ${nf(it)}`}</small></span><b>${isNaN(v) ? "—" : nf(Math.round((v+it)*100)/100)}</b>`;
+}
+function renderPrecos(){
+  aplicaPadrao();
+  $("pCampos").innerHTML = PR_ITENS.map(([id,nome])=>`<div class="pgrp"><h3>${nome}</h3>${coresDe(id).map(([c])=>`<label class="prow"><span class="pn"><span class="ic c${c}">${IC[id]}</span>${corNome(id,c)}</span><input data-p="${id}.${c}" inputmode="text" autocomplete="off" placeholder="0" value="${preco(id,c)||""}" aria-label="Valor de ${nome} ${corNome(id,c)}"><small></small></label>`).join("")}</div>`).join("");
+  $("pCampos").querySelectorAll("input").forEach(i=>i.dispatchEvent(new Event("input",{bubbles:true})));
+}
+$("pCampos").addEventListener("input", e => {
+  const i = e.target, v = parseValor(i.value);
+  i.nextElementSibling.textContent = i.value.trim()==="" ? "" : isNaN(v) ? "inválido" : "= "+nf(v);
+});
+$("pCampos").addEventListener("change", e => {
+  const i = e.target, [id,c] = i.dataset.p.split("."), v = i.value.trim()==="" ? 0 : parseValor(i.value);
+  if(isNaN(v)){ toast("Valor inválido. Use por exemplo 500, 500k ou 1m"); i.value = preco(id,c)||""; i.dispatchEvent(new Event("input",{bubbles:true})); return; }
+  db.precos = db.precos || {}; db.precos[id] = { ...(db.precos[id]||{}), [c]:v };
+  i.value = v || ""; i.dispatchEvent(new Event("input",{bubbles:true}));
+  log("Alterou preço", `${PR_NOME[id]} ${corNome(id,c).toLowerCase()}: ${nf(v)}`);
+  atualizaTotal(); renderK(); toast("Preço salvo");
+});
+$("pPadrao").onclick = async () => {
+  if(!await confirmar({ titulo:"Restaurar preços padrão?", texto:"Todos os preços voltam aos valores padrão.", ok:ICO.undo+" Restaurar", icone:"undo" })) return;
+  db.precos = JSON.parse(JSON.stringify(PRECOS_PADRAO)); db.precosV = 2;
+  renderPrecos(); log("Restaurou preços padrão"); atualizaTotal(); renderK(); toast("Preços padrão restaurados");
+};
+function precosAbrir(a){
+  $("pDrawer").classList.toggle("open",a); $("pOv").classList.toggle("hide",!a); $("pAbrir").setAttribute("aria-expanded",String(a));
+  (a ? $("pFechar") : $("pAbrir")).focus();
+}
+$("pAbrir").onclick = () => precosAbrir(true);
+$("pFechar").onclick = () => precosAbrir(false);
+$("pOv").onclick = () => precosAbrir(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape" && $("pDrawer").classList.contains("open")) precosAbrir(false); });
+
+$("itemGroups").innerHTML = grupo("reag","Item reagente") + grupo("mac","Item maconha") + grupo("chave","Chaves");
+function pintaG(id, mantemInput){
+  const g = G[id], el = document.querySelector(`[data-g="${id}"]`);
+  el.querySelector(".ci").innerHTML = `<span class="ic c${g.a}">${IC[id]}</span>`;
+  el.querySelectorAll(".cmenu button").forEach(b => { const c=b.dataset.c; b.classList.toggle("on", c===g.a); b.querySelector("small").textContent = g[c]>0 ? nf(g[c]) : ""; });
+  $("sum_"+id).textContent = COLORS.filter(([c])=>g[c]>0).map(([c])=>`${corNome(id,c)} ${nf(g[c])}`).join(" · ");
+  if(!mantemInput) $("q_"+id).value = g[g.a] || "";
+}
+function resetG(){ for(const id of ["reag","mac","chave"]){ G[id]={v:0,r:0,d:0,a:"v"}; pintaG(id); } atualizaTotal(); }
+document.addEventListener("click", e => {
+  const cm = e.target.closest(".cm"), opt = e.target.closest(".cmenu button");
+  document.querySelectorAll(".cmenu").forEach(m => { if(!(cm && m.parentElement===cm.parentElement)) m.classList.add("hide"); });
+  if(cm){ const m = cm.parentElement.querySelector(".cmenu"); m.classList.toggle("hide"); cm.setAttribute("aria-expanded", String(!m.classList.contains("hide"))); }
+  else if(opt){ const id = opt.closest("[data-g]").dataset.g; G[id].a = opt.dataset.c; pintaG(id); $("q_"+id).focus(); }
+});
+document.addEventListener("keydown", e => { if(e.key==="Escape") document.querySelectorAll(".cmenu").forEach(m=>m.classList.add("hide")); });
+$("itemGroups").addEventListener("input", e => {
+  const id = e.target.id.replace("q_",""); if(!G[id]) return;
+  G[id][G[id].a] = +e.target.value || 0; pintaG(id, true); atualizaTotal();
+});
+resetG();
+
 function renderR(){
   const q = $("rBusca").value.toLowerCase();
   const list = db.registros.filter(r => (r.player+" "+r.quem).toLowerCase().includes(q)).sort((a,b)=> b.hora.localeCompare(a.hora));
   $("rCount").textContent = db.registros.length;
   $("rEmpty").classList.toggle("hide", list.length>0);
   $("rBody").innerHTML = list.map(r => `<tr>
-    <td style="white-space:normal;min-width:170px"><div class="chips">${(r.players||[r.player]).map(n=>`<span class="chip ro">${esc(n)}</span>`).join("")}</div></td><td class="num">${nf(r.valor)}</td><td class="num">${nf(r.reag)}</td><td class="num">${nf(r.mac)}</td>
-    <td>${esc(r.quem)}</td><td>${fmtH(r.hora)}</td><td class="mono">${esc(r.ip||"—")}</td>
-    <td><button class="icon del" data-delr="${r.k}" aria-label="Remover registro">✕</button></td></tr>`).join("");
-  const s = f => list.reduce((a,r)=>a+(+r[f]||0),0);
-  $("tV").textContent = nf(s("valor")); $("tR").textContent = nf(s("reag")); $("tM").textContent = nf(s("mac"));
+    <td data-l="Players"><div class="chips">${(r.players||[r.player]).map(n=>`<span class="chip ro"><span class="av">${esc((n||"?")[0].toUpperCase())}</span>${esc(n)}</span>`).join("")}</div></td>
+    <td class="num" data-l="Valor">${r.valor ? nf(r.valor) : "—"}</td>
+    <td class="num" data-l="Reagente">${dots(Q(r.reag),false,"reag")}</td>
+    <td class="num" data-l="Maconha">${dots(Q(r.mac),false,"mac")}</td>
+    <td class="num" data-l="Chaves">${dots(Q(r.chave),false,"chave")}</td>
+    <td class="num tt" data-l="Total"><b>${nf(totalReg(r))}</b></td>
+    <td data-l="Entregue a">${esc(r.quem) || "—"}</td>
+    <td class="hr" data-l="Horário">${fmtD(r.hora)}</td>
+    <td class="ac"><button class="icon del" data-delr="${r.k}" aria-label="Remover registro" title="Remover registro">${ICO.trash}<span class="bt">Remover</span></button></td></tr>`).join("");
+  $("tV").textContent = nf(list.reduce((a,r)=>a+(+r.valor||0),0));
+  $("tR").innerHTML = dots(somaQ(list,"reag"), true, "reag"); $("tM").innerHTML = dots(somaQ(list,"mac"), true, "mac"); $("tC").innerHTML = dots(somaQ(list,"chave"), true, "chave");
+  $("tTot").textContent = nf(Math.round(list.reduce((a,r)=>a+totalReg(r),0)));
+  renderK();
 }
+
+// Seletor de membros com lista de sugestões
+function picker(input, box, pick, skip){
+  let list = [], idx = -1;
+  const draw = () => {
+    box.classList.toggle("hide", !list.length);
+    box.innerHTML = list.map((m,i)=>`<div class="opt${i===idx?" on":""}" data-i="${i}"><span class="av">${esc((m.nome[0]||"?").toUpperCase())}</span><span>${m.novo?"Adicionar “"+esc(m.nome)+"”":esc(m.nome)}</span>${m.id?`<small>${esc(m.id)}</small>`:""}</div>`).join("");
+  };
+  const show = () => {
+    const t = input.value.trim(), q = t.toLowerCase();
+    list = db.membros.filter(m => !(skip && skip(m.nome)) && (m.nome+" "+m.id).toLowerCase().includes(q)).slice(0,8).map(m=>({nome:m.nome,id:m.id}));
+    if(t && !db.membros.some(m=>m.nome.toLowerCase()===q) && !(skip && skip(t))) list.push({nome:t,novo:true});
+    idx = list.length ? 0 : -1; draw();
+  };
+  const choose = i => { const m = list[i]; if(!m) return; list = []; draw(); pick(m.nome); };
+  input.addEventListener("input", show);
+  input.addEventListener("focus", show);
+  input.addEventListener("blur", () => setTimeout(()=>{ list=[]; draw(); }, 120));
+  input.addEventListener("keydown", e => {
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault(); if(!list.length) show(); else { idx=(idx+(e.key==="ArrowDown"?1:-1)+list.length)%list.length; draw(); }
+    } else if(e.key==="Enter"){
+      e.preventDefault();
+      if(list.length) choose(idx); else if(input.value.trim()) pick(input.value.trim());
+    } else if(e.key==="Escape"){ list=[]; draw(); }
+  });
+  box.addEventListener("mousedown", e => { const o = e.target.closest(".opt"); if(o){ e.preventDefault(); choose(+o.dataset.i); } });
+}
+
 let sel = [];
+const temPlayer = n => sel.some(x=>x.toLowerCase()===n.toLowerCase());
 function renderChips(){
-  $("pChips").innerHTML = sel.map((n,i)=>`<span class="chip">${esc(n)}<button type="button" data-rm="${i}" aria-label="Tirar ${esc(n)}">✕</button></span>`).join("");
+  $("pChips").innerHTML = sel.map((n,i)=>`<span class="chip"><span class="av">${esc((n[0]||"?").toUpperCase())}</span>${esc(n)}<button type="button" data-rm="${i}" aria-label="Tirar ${esc(n)}">✕</button></span>`).join("");
 }
-function addPlayer(){
-  const n = $("rPlayer").value.trim(); if(!n) return;
-  if(sel.some(x=>x.toLowerCase()===n.toLowerCase())) toast("Esse player já está na lista");
-  else { sel.push(n); renderChips(); }
-  $("rPlayer").value = ""; $("rPlayer").focus();
+function addPlayer(n){
+  n = (n||"").trim(); if(!n) return;
+  if(temPlayer(n)) toast("Esse player já está na lista"); else { sel.push(n); renderChips(); }
+  $("rPlayer").value = ""; $("rPlayer").dispatchEvent(new Event("input"));
 }
-$("pAdd").onclick = addPlayer;
-$("rPlayer").onkeydown = e => { if(e.key==="Enter"){ e.preventDefault(); addPlayer(); } };
-$("pChips").onclick = e => { const b=e.target.closest("[data-rm]"); if(b){ sel.splice(+b.dataset.rm,1); renderChips(); } };
+picker($("rPlayer"), $("suggP"), addPlayer, temPlayer);
+picker($("rQuem"), $("suggQ"), n => { $("rQuem").value = n; });
+$("tagbox").onclick = e => { const b = e.target.closest("[data-rm]"); if(b){ sel.splice(+b.dataset.rm,1); renderChips(); } else $("rPlayer").focus(); };
+$("rPlayer").addEventListener("keydown", e => { if(e.key==="Backspace" && !$("rPlayer").value && sel.length){ sel.pop(); renderChips(); } });
+
+let modoHora = "agora";
+function setHora(m){
+  modoHora = m; $("rHora").disabled = (m==="agora"); if(m==="agora") $("rHora").value = nowLocal();
+  $("calBtn").classList.toggle("hide", m==="agora"); $("calBtn").classList.toggle("pisca", m==="escolher"); pintaHora();
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b.dataset.w===m));
+}
+$("calBtn").onclick = () => { $("calBtn").classList.remove("pisca"); const i = $("rHora"); try{ i.showPicker(); }catch(_){ i.focus(); } };
+$("rHora").addEventListener("change", () => { $("calBtn").classList.remove("pisca"); pintaHora(); });
+$("rHora").addEventListener("input", pintaHora);
+document.querySelector(".seg").onclick = e => { const b = e.target.closest("[data-w]"); if(b) setHora(b.dataset.w); };
+function pintaHora(){
+  const b = document.querySelector('.seg [data-w="escolher"]'), v = $("rHora").value, d = new Date(v);
+  b.textContent = (modoHora==="escolher" && v && !isNaN(d)) ? d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "Escolher";
+}
+function syncHora(){ if(modoHora==="agora") $("rHora").value = nowLocal(); pintaHora(); }
+setInterval(syncHora, 15000);
+const lerQ = id => ({ v:G[id].v, r:G[id].r, d:G[id].d });
+const txtQ = q => `V${q.v}/R${q.r}/D${q.d}`;
 $("rAdd").onclick = () => {
-  addPlayer();
+  if($("rPlayer").value.trim()) addPlayer($("rPlayer").value);
   if(!sel.length){ toast("Adicione pelo menos um player"); return; }
+  const valorOk = parseValor($("rValor").value);
+  if(isNaN(valorOk)){ toast("Valor inválido. Use por exemplo 1m350k, 500k ou 25000"); $("rValor").focus(); return; }
   const players = sel.slice(), player = players.join(" + ");
-  const r = { k:uid(), players, player, valor:+$("rValor").value||0, reag:+$("rReag").value||0, mac:+$("rMac").value||0,
-    quem:$("rQuem").value.trim(), hora:$("rHora").value || nowLocal(), ip: ip||"desconhecido" };
+  const vi = totalItens();
+  const r = { k:uid(), players, player, valor:valorOk, vi, total:Math.round((valorOk+vi)*100)/100, reag:lerQ("reag"), mac:lerQ("mac"), chave:lerQ("chave"),
+    quem:$("rQuem").value.trim(), hora: modoHora==="agora" ? nowLocal() : ($("rHora").value || nowLocal()), ip: ip||"desconhecido" };
   db.registros.push(r);
-  log("Registro adicionado", `${players.length} player(s): ${r.player} | valor ${r.valor} | reagente ${r.reag} | maconha ${r.mac} | entregue a ${r.quem||"—"}`);
-  ["rPlayer","rValor","rReag","rMac"].forEach(i=>$(i).value=""); sel=[]; renderChips(); $("rHora").value = nowLocal();
-  $("rPlayer").focus(); renderR(); toast("Registro salvo");
+  log("Registro adicionado", `${players.length} player(s): ${player} | dinheiro ${r.valor} | itens ${r.vi} | total ${r.total} | reagente ${txtQ(r.reag)} | maconha ${txtQ(r.mac)} | chaves ${txtQ(r.chave)} | entregue a ${r.quem||"—"}`);
+  $("rValor").value = ""; $("rQuem").value = ""; resetG();
+  sel = []; renderChips(); setHora("agora"); $("rPlayer").focus(); renderR(); toast("Registro salvo");
 };
-$("rBusca").oninput = renderR;
-$("rBody").onclick = e => {
+
+$("rValor").addEventListener("input", atualizaTotal);
+$("rBody").onclick = async e => {
   const d = e.target.closest("[data-delr]"); if(!d) return;
   const r = db.registros.find(x=>x.k===d.dataset.delr);
-  if(r && confirm("Remover este registro?")){
-    db.registros = db.registros.filter(x=>x.k!==r.k);
-    log("Registro removido", `${r.player} | valor ${r.valor} | reagente ${r.reag} | maconha ${r.mac}`); renderR();
+  if(r && await confirmar({ titulo:"Remover este registro?", texto:`${r.player}\nTotal ${nf(totalReg(r))}\n${fmtH(r.hora)}`, ok:ICO.trash+" Remover", perigo:true, icone:"trash" })){
+    db.registros = db.registros.filter(x=>x.k!==r.k); db.apagados.push(r.k);
+    log("Registro removido", `${r.player} | total ${nf(totalReg(r))}`); renderR();
   }
 };
 
@@ -305,39 +762,176 @@ function renderH(){
   const list = db.historico.filter(h => (h.ip+" "+h.acao+" "+h.det).toLowerCase().includes(q)).slice().reverse();
   $("hCount").textContent = db.historico.length;
   $("hEmpty").classList.toggle("hide", list.length>0);
-  $("hBody").innerHTML = list.map(h => `<tr><td>${fmtH(h.t)}</td><td class="mono">${esc(h.ip)}</td><td>${esc(h.acao)}</td><td style="white-space:normal">${esc(h.det)}</td></tr>`).join("");
+  $("hBody").innerHTML = list.map(h => `<tr><td data-l="Data e hora">${fmtH(h.t)}</td><td class="mono" data-l="IP">${esc(h.ip)}</td><td data-l="Ação">${esc(h.acao)}</td><td data-l="Detalhe">${esc(h.det)||"—"}</td></tr>`).join("");
 }
 $("hBusca").oninput = renderH;
+$("hLink").onclick = () => copiarLink(true, "historico");
 
 // Dados
 function baixar(nome, texto, tipo){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto],{type:tipo})); a.download = nome; a.click(); URL.revokeObjectURL(a.href);
 }
-$("csv").onclick = () => {
-  const l = [["Players","Valor","Item Reagente","Item Maconha","Entregue a quem","Horário","Criado por IP"]]
-    .concat(db.registros.map(r=>[r.player,r.valor,r.reag,r.mac,r.quem,fmtH(r.hora),r.ip||""]));
-  baixar("registros-alta-cupula.csv", "\ufeff"+l.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n"), "text/csv");
-  log("Exportou CSV", `${db.registros.length} registros`);
-};
 $("bkp").onclick = () => { baixar("backup-alta-cupula.json", JSON.stringify(db,null,2), "application/json"); log("Baixou backup"); };
 $("imp").onclick = () => $("file").click();
 $("file").onchange = async e => {
   try {
     const d = JSON.parse(await e.target.files[0].text());
     if(!Array.isArray(d.membros) || !Array.isArray(d.registros)) throw 0;
-    if(confirm("Substituir os dados atuais pelo backup?")){
-      db = { historico: [], ...d }; norm(); log("Importou backup", `${d.membros.length} membros, ${d.registros.length} registros`);
-      renderM(); renderR(); renderH(); toast("Backup importado");
+    if(await confirmar({ titulo:"Substituir os dados atuais?", texto:"O backup substitui os membros, registros e o histórico deste navegador.", ok:ICO.upload+" Substituir", perigo:true, icone:"upload" })){
+      const mantem = new Set([...d.membros, ...d.registros].map(i=>i.k));
+      const saiu = [...db.membros, ...db.registros].map(i=>i.k).filter(k=>!mantem.has(k));
+      db = { historico: [], ...d, apagados: [...(db.apagados||[]), ...(d.apagados||[]), ...saiu] }; log("Importou backup", `${d.membros.length} membros, ${d.registros.length} registros`);
+      renderAll(); toast("Backup importado");
     }
   } catch(_){ toast("Arquivo de backup inválido"); }
   e.target.value = "";
 };
 
+// ---- Compartilhar por link (dados dentro do próprio link, nada vai para servidor) ----
+const renderAll = () => { renderM(); renderR(); renderH(); renderK(); renderPrecos(); };
+const b64u = u8 => { let t=""; for(let i=0;i<u8.length;i+=0x8000) t+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const unb64u = t => { t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; return Uint8Array.from(atob(t), c=>c.charCodeAt(0)); };
+async function viaStream(S, bytes){
+  const st = new S("deflate-raw"), w = st.writable.getWriter(); w.write(bytes); w.close();
+  return new Uint8Array(await new Response(st.readable).arrayBuffer());
+}
+async function empacotar(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream) return "z"+b64u(await viaStream(CompressionStream, bytes));
+  return "p"+b64u(bytes);
+}
+async function desempacotar(t){
+  const bytes = unb64u(t.slice(1));
+  const out = t[0]==="z" ? await viaStream(DecompressionStream, bytes) : bytes;
+  return JSON.parse(new TextDecoder().decode(out));
+}
+function mergeDB(a,b){
+  const ap = new Set([...(a.apagados||[]), ...(b.apagados||[])]);
+  const un = (x,y) => { const m = new Map(); [...(x||[]),...(y||[])].forEach(i=>{ if(i && i.k && !ap.has(i.k)) m.set(i.k, i); }); return [...m.values()]; };
+  const hm = new Map(); [...(a.historico||[]),...(b.historico||[])].forEach(h=>hm.set(h.t+"|"+h.ip+"|"+h.acao+"|"+h.det, h));
+  return { membros:un(a.membros,b.membros), registros:un(a.registros,b.registros),
+    historico:[...hm.values()].sort((x,y)=>x.t.localeCompare(y.t)).slice(-2000), apagados:[...ap] };
+}
+async function gerarLink(comHist, aba){
+  const dados = { membros:db.membros, registros:db.registros.map(({player,...r})=>r), historico: comHist ? db.historico : [], apagados:db.apagados||[], precos:db.precos||{} };
+  let h = "#d=" + await empacotar(dados);
+  if(aba) h += "&t=" + aba;
+  return location.origin + location.pathname + h;
+}
+async function copiarLink(comHist, aba){
+  let url; try{ url = await gerarLink(comHist, aba); }catch(_){ toast("Não foi possível gerar o link"); return; }
+  const out = $("lOut"); out.value = url; out.classList.remove("hide");
+  $("lInfo").textContent = `Link com ${nf(url.length)} caracteres.` + (url.length>8000 ? " É grande: alguns apps cortam links longos. Se falhar, desmarque o histórico ou use o backup." : "");
+  try{ await navigator.clipboard.writeText(url); toast("Link copiado"); }
+  catch(_){ abrirAba("dados"); out.focus(); out.select(); toast("Copie o link na caixa"); }
+}
+$("lGer").onclick = () => copiarLink(true, null);
+
+let linkPendente = null;
+function lerHash(){
+  const h = location.hash.slice(1); if(!h) return {};
+  if(ABAS.includes(h)) return { t:h };
+  const q = new URLSearchParams(h); return { d:q.get("d"), t:q.get("t") };
+}
+async function processarLink(){
+  const { d, t } = lerHash();
+  if(d) linkPendente = d;
+  if(linkPendente){
+    const dado = linkPendente; linkPendente = null;
+    try{
+      const x = await desempacotar(dado);
+      if(!Array.isArray(x.membros) || !Array.isArray(x.registros)) throw 0;
+      const n = `${x.membros.length} membros, ${x.registros.length} registros e ${(x.historico||[]).length} itens de histórico`;
+      if(await confirmar({ titulo:"Mesclar dados do link?", texto:`O link traz ${n}.\nNada será apagado dos seus dados.`, ok:ICO.link+" Mesclar", icone:"link" })){
+        x.registros.forEach(r=>{ r.player = (r.players||[]).join(" + "); });
+        const antes = db.membros.length + db.registros.length;
+        const temPr = o => Object.values(o||{}).some(g=>Object.values(g||{}).some(v=>+v>0));
+        db = { ...mergeDB(db, x), precos: temPr(db.precos) ? db.precos : (x.precos || db.precos || {}) };
+        const novos = db.membros.length + db.registros.length - antes;
+        log("Importou dados de link", `${novos} item(ns) novo(s)`);
+        renderAll(); toast(novos ? `${novos} item(ns) novo(s) adicionados` : "Nada novo no link");
+      }
+    }catch(_){ toast("Link inválido ou incompleto"); }
+  }
+  const aba = ABAS.includes(t) ? t : null;
+  history.replaceState(null, "", location.pathname + location.search + (aba ? "#"+aba : ""));
+  if(aba) abrirAba(aba);
+}
+
+// ---- Rank de contribuição ----
+const abrev = n => n>=1e6 ? (Math.round(n/1e4)/100).toString().replace(".",",")+"m" : n>=1e3 ? Math.round(n/1e3)+"k" : "";
+const totalReg = r => r.total != null ? +r.total : (+r.valor||0) + (r.vi != null ? +r.vi : valorItens(r));
+function valorItens(r){
+  let t = 0;
+  for(const id of ["reag","mac","chave"]){ const q = Q(r[id]); for(const [c] of COLORS) t += (q[c]||0) * preco(id,c); }
+  return t;
+}
+let rankAtual = { lista:[], soma:0, ent:0 };
+$("kCopiar").onclick = async () => {
+  const { lista, soma, ent } = rankAtual;
+  if(!lista.length){ toast("Ainda não há rank para copiar"); return; }
+  const med = ["🥇","🥈","🥉"];
+  const linhas = lista.map((x,i) => {
+    const ab = abrev(x.total), pc = (soma ? x.total/soma*100 : 0).toFixed(1).replace(".",",");
+    return `${med[i] || (i+1)+"º"} ${x.nome} — ${nf(Math.round(x.total))}${ab ? " ("+ab+")" : ""} · ${x.entregas} entrega${x.entregas>1?"s":""} · ${pc}%`;
+  });
+  const txt = ["🏆 RANK ALTA CÚPULA", ...linhas, "", `Total: ${nf(Math.round(soma))} · ${nf(ent)} entregas`].join("\n");
+  toast(await copiarTxt(txt) ? "Rank copiado" : "Não foi possível copiar");
+};
+function renderK(){
+  const m = new Map();
+  db.registros.forEach(r=>{
+    const ps = (r.players && r.players.length) ? r.players : (r.player ? [r.player] : []);
+    if(!ps.length) return;
+    const base = totalReg(r);   // dinheiro + valor dos itens
+    const parte = base / ps.length;
+    new Set(ps.map(n=>n.trim().toLowerCase())).forEach(low=>{
+      const nome = ps.find(n=>n.trim().toLowerCase()===low).trim();
+      const o = m.get(low) || { nome, entregas:0, total:0 };
+      o.entregas++; o.total += parte; m.set(low,o);
+    });
+  });
+  const lista = [...m.values()].sort((a,b)=> b.total-a.total || b.entregas-a.entregas || a.nome.localeCompare(b.nome));
+  const soma = lista.reduce((a,x)=>a+x.total,0), ent = lista.reduce((a,x)=>a+x.entregas,0);
+  rankAtual = { lista, soma, ent };
+  $("kEmpty").classList.toggle("hide", lista.length>0);
+  const med = ["🥇","🥈","🥉"];
+  $("kBody").innerHTML = lista.map((x,i)=>{
+    const pc = soma ? x.total/soma*100 : 0, ab = abrev(x.total);
+    return `<tr><td class="pos" data-l="Posição">${med[i]||i+1}</td><td data-l="Player"><span class="chip ro"><span class="av">${esc((x.nome[0]||"?").toUpperCase())}</span>${esc(x.nome)}</span></td>
+      <td class="num" data-l="Entregas">${nf(x.entregas)}</td><td class="num" data-l="Contribuição">${nf(Math.round(x.total))}${ab?`<span class="sub">${ab}</span>`:""}</td>
+      <td data-l="% do total"><div class="rk-bar" title="${pc.toFixed(1).replace(".",",")}%"><i style="width:${pc}%"></i></div></td></tr>`;
+  }).join("");
+  $("kE").textContent = nf(ent); $("kT").textContent = nf(Math.round(soma));
+  const nomes = { reag:["Reagente","Reagente"], mac:["Maconha","Maconha"], chave:["Chave","Chave"] };
+  $("kCrit").innerHTML = ["chave","mac","reag"].flatMap(id => coresDe(id).map(([c]) => ({id,c,n:corNome(id,c),v:preco(id,c)})))
+    .filter(x => x.v>0)
+    .map(x => `<tr><td data-l="Item"><span class="qd" style="margin:0"><span class="ic c${x.c}">${IC[x.id]}</span>${nomes[x.id][0]} ${x.n.toLowerCase()}</span></td><td class="num" data-l="Valor">R$ ${nf(x.v)}</td></tr>`).join("")
+    || '<tr><td colspan="2" class="empty">Nenhum preço definido.</td></tr>';
+}
+// ---- Zerar tudo (confirmação + senha) ----
+$("zAbrir").onclick = async () => {
+  if(!await confirmar({ titulo:"Zerar tudo?", texto:"Isso apaga TODOS os membros, registros e o histórico deste navegador e volta os preços ao padrão.\nUm backup é baixado antes.", ok:"Continuar", perigo:true, icone:"alert" })) return;
+  $("zPw").value = ""; $("zErr").textContent = ""; $("zModal").classList.remove("hide"); $("zPw").focus();
+};
+$("zCancel").onclick = () => $("zModal").classList.add("hide");
+document.addEventListener("keydown", e => { if(e.key==="Escape") $("zModal").classList.add("hide"); });
+$("zForm").onsubmit = async e => {
+  e.preventDefault();
+  if(await sha($("zPw").value) !== HASH){ $("zErr").textContent = "Senha incorreta."; log("Senha incorreta", "tentativa de zerar tudo"); $("zPw").select(); return; }
+  baixar(`backup-antes-de-zerar-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(db,null,2), "application/json");
+  const mortos = [...db.membros, ...db.registros].map(i=>i.k);
+  db = { membros:[], registros:[], historico:[], apagados:[...(db.apagados||[]), ...mortos], precos:JSON.parse(JSON.stringify(PRECOS_PADRAO)), precosV:2 };
+  $("zModal").classList.add("hide"); log("Zerou tudo", "todos os dados foram apagados"); renderAll(); toast("Tudo zerado");
+};
+// ---- fim do link / rank ----
+
 // Acesso: pede senha na primeira tela; só pede de novo se o IP mudar
 function entrar(){
   $("gate").classList.add("hide"); $("app").classList.remove("hide");
-  $("meuIp").textContent = ip || "desconhecido"; $("rHora").value = nowLocal();
-  renderM(); renderR(); renderH();
+  $("meuIp").textContent = ip || "desconhecido"; $("rHora").value = nowLocal(); pintaHora();
+  renderAll();
+  processarLink();
 }
 function pedirSenha(msg){
   $("gateMsg").textContent = msg || "Digite a senha para entrar.";
@@ -346,7 +940,8 @@ function pedirSenha(msg){
 $("gateForm").onsubmit = async e => {
   e.preventDefault();
   if(!(window.crypto && crypto.subtle)){ $("pwErr").textContent = "Abra o site pelo link https (GitHub Pages)."; return; }
-  if(await sha($("pw").value) === HASH){
+  const senha = $("pw").value;
+  if(await sha(senha) === HASH){
     if(ip) localStorage.setItem(AUTH, JSON.stringify({ip}));
     sessionStorage.setItem("ac_ok","1");
     $("pw").value=""; $("pwErr").textContent="";
@@ -355,91 +950,23 @@ $("gateForm").onsubmit = async e => {
     $("pwErr").textContent = "Senha incorreta."; log("Senha incorreta", "tentativa de acesso"); $("pw").select();
   }
 };
-$("sair").onclick = () => {
-  log("Logout"); localStorage.removeItem(AUTH); sessionStorage.removeItem("ac_ok");
+$("sair").onclick = async () => {
+  log("Logout");
+  localStorage.removeItem(AUTH); sessionStorage.removeItem("ac_ok");
   $("app").classList.add("hide"); $("gate").classList.remove("hide"); pedirSenha();
 };
 (async () => {
   ip = await descobrirIp();
   let salvo = null; try{ salvo = JSON.parse(localStorage.getItem(AUTH)); }catch(_){}
-  if(ip && salvo && salvo.ip === ip){ sessionStorage.setItem("ac_ok","1"); entrar(); return; }
+  if(ip && salvo && salvo.ip === ip){
+    sessionStorage.setItem("ac_ok","1"); entrar(); return;
+  }
   if(!ip && sessionStorage.getItem("ac_ok")==="1"){ entrar(); return; }
   if(salvo && ip && salvo.ip !== ip){ localStorage.removeItem(AUTH); log("IP alterado", `de ${salvo.ip} para ${ip}`); pedirSenha("Seu IP mudou. Digite a senha novamente."); return; }
   pedirSenha();
 })();
-
-// ===== SINCRONIZAÇÃO AUTOMÁTICA (Firebase Realtime Database, formato JSON) =====
-// Cole aqui a URL do seu banco, ex: "https://altacupula-default-rtdb.firebaseio.com"  (sem barra no final)
-const DB_URL = "";
-const COLS = ["membros","registros","historico"];
-const keyOf = (c,x) => c==="historico" ? x.h : x.k;
-let snap = { membros:{}, registros:{}, historico:{} };   // chaves que já existem na nuvem
-let dirty = false, pushing = false, pushTimer = null;
-let firstSync = !localStorage.getItem(K+"_sync");
-
-function norm(){
-  db.historico.forEach((x,i)=>{ if(!x.h) x.h = "l" + (Date.parse(x.t)||0).toString(36) + "_" + String(x.ip||"").replace(/\W/g,""); });
-}
-const toMap = (c,arr) => Object.fromEntries(arr.map(x=>[keyOf(c,x), x]));
-const fromMap = (c,m) => Object.values(m||{}).sort((a,b)=> String(c==="historico"?a.t:a.k).localeCompare(String(c==="historico"?b.t:b.k)));
-const sig = d => COLS.map(c=> d[c].map(x=>keyOf(c,x)).sort().join(",")).join("|");
-function setStatus(t,cor){ const e=$("syncSt"); if(e){ e.textContent="● "+t; e.style.color=cor; } }
-if(!DB_URL) setStatus("só neste navegador","var(--muted)");
-
-function diff(){
-  norm(); const up = {};
-  for(const c of COLS){
-    const cur = toMap(c, db[c]);
-    for(const k in cur) if(!(k in snap[c])) up[c+"/"+k] = cur[k];
-    for(const k in snap[c]) if(!(k in cur)) up[c+"/"+k] = null;
-  }
-  return up;
-}
-function agendarPush(){ if(!DB_URL) return; dirty = true; setStatus("salvando…","var(--muted)"); clearTimeout(pushTimer); pushTimer = setTimeout(push,300); }
-async function push(){
-  if(pushing){ agendarPush(); return; }
-  const up = diff();
-  if(!Object.keys(up).length){ dirty = false; setStatus("sincronizado","var(--ok)"); return; }
-  pushing = true; let ok = false;
-  try{
-    const r = await fetch(DB_URL+"/.json",{ method:"PATCH", body:JSON.stringify(up) });
-    if(!r.ok) throw 0;
-    for(const p in up){ const [c,k] = p.split("/"); if(up[p]===null) delete snap[c][k]; else snap[c][k] = true; }
-    ok = true;
-  }catch(_){ setStatus("sem conexão, tentando de novo…","var(--danger)"); }
-  pushing = false;
-  if(ok){ dirty = Object.keys(diff()).length>0; if(dirty) agendarPush(); else setStatus("sincronizado","var(--ok)"); }
-  else pushTimer = setTimeout(push,5000);
-}
-async function pull(){
-  if(!DB_URL || pushing || dirty) return;
-  try{
-    const r = await fetch(DB_URL+"/.json"); if(!r.ok) throw 0;
-    const remote = (await r.json()) || {};
-    if(pushing || dirty) return;                       // mudou algo local enquanto baixava
-    const rem = {};
-    for(const c of COLS){ rem[c] = remote[c] || {}; snap[c] = Object.fromEntries(Object.keys(rem[c]).map(k=>[k,true])); }
-    if(firstSync){                                     // 1ª vez neste navegador: junta o que já existia aqui
-      norm();
-      for(const c of COLS) for(const x of db[c]){ const k = keyOf(c,x); if(!(k in rem[c])) rem[c][k] = x; }
-      firstSync = false; localStorage.setItem(K+"_sync","1");
-    }
-    const nd = {}; for(const c of COLS) nd[c] = fromMap(c, rem[c]);
-    nd.registros.forEach(x=>{ if(!Array.isArray(x.players)) x.players = x.player ? [x.player] : []; });
-    const mudou = sig(nd) !== sig(db);
-    db = nd; 
-    if(mudou){
-      cache();
-      if(!$("app").classList.contains("hide")){ renderM(); renderR(); renderH(); }
-    }
-    if(Object.keys(diff()).length) agendarPush(); else setStatus("sincronizado","var(--ok)");
-  }catch(_){ setStatus("sem conexão","var(--danger)"); }
-}
-if(DB_URL){
-  setStatus("conectando…","var(--muted)");
-  pull(); setInterval(pull, 6000);
-  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) pull(); });
-}
+Object.assign(ICO, { reag:IC.reag, mac:IC.mac, chave:IC.chave });
+document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = ICO[el.dataset.i] || ""; });
 </script>
 </body>
 </html>
