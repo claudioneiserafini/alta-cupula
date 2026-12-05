@@ -193,14 +193,8 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
   .dt,.tm{display:inline;margin-left:6px}
   .bt{display:inline}
 }
-.ghform{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;text-align:left;margin:0 0 14px}
-.how{text-align:left;max-width:540px;margin:16px auto 0;color:var(--muted);font-size:.9rem}
-.how summary{cursor:pointer;color:var(--text);margin-bottom:8px}
-.how ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
-.how b,.how code{color:var(--text)}
-.ghst{font-size:.9rem;margin:0 0 14px;color:var(--muted)}
-.ghst.ok,.st-ok{color:var(--ok)}
-.ghst.err,.st-err{color:var(--danger)}
+.st-ok{color:var(--ok)}
+.st-err{color:var(--danger)}
 .chip-st{font-size:.8rem;margin-right:10px}
 </style>
 </head>
@@ -357,36 +351,6 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
             <input type="file" id="file" accept="application/json" class="hide">
           </div>
         </div>
-        <div class="panel dcard">
-          <div class="dico" aria-hidden="true"><i class="i" data-i="cloud"></i></div>
-          <h2>Salvar no GitHub</h2>
-          <p class="hint">Os dados são gravados automaticamente no arquivo do repositório, sem botão. Quem tem o token escreve e sincroniza; quem não tem só lê. O token fica apenas neste navegador, nunca no código nem no repositório.</p>
-          <p class="ghst" id="ghStat">Desativado</p>
-          <div class="ghform">
-            <label>Repositório<input id="ghRepo" placeholder="usuario/repositorio" autocomplete="off"></label>
-            <label>Branch<input id="ghBranch" placeholder="main" autocomplete="off"></label>
-            <label>Arquivo de dados<input id="ghPath" placeholder="data.json" autocomplete="off"></label>
-            <label>Token do GitHub<input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
-          </div>
-          <div class="actions">
-            <button class="btn" id="ghAtivar"><i class="i" data-i="check"></i>Ativar</button>
-            <button class="btn ghost" id="ghAgora"><i class="i" data-i="refresh"></i>Sincronizar agora</button>
-            <button class="btn ghost" id="ghOff"><i class="i" data-i="x"></i>Desativar</button>
-          </div>
-          <details class="how">
-            <summary>Como gerar o token</summary>
-            <ol>
-              <li>No GitHub, clique na sua foto e abra <b>Settings</b>.</li>
-              <li>No fim do menu da esquerda: <b>Developer settings</b>, depois <b>Personal access tokens</b> e <b>Fine-grained tokens</b>.</li>
-              <li>Clique em <b>Generate new token</b> e dê um nome, por exemplo <code>site-alta-cupula</code>.</li>
-              <li>Em <b>Expiration</b>, escolha a validade (por exemplo 90 dias).</li>
-              <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha só o repositório do site.</li>
-              <li>Em <b>Permissions</b>, clique em <b>Add permissions</b> e marque <b>Contents</b>. Ele passa a aparecer numa lista de permissões, com uma coluna <b>Access</b> que começa em <b>Read-only</b>. Troque para <b>Read and write</b>.</li>
-              <li>Clique em <b>Generate token</b>, copie o código (começa com <code>github_pat_</code>) e cole no campo acima. Ele só aparece uma vez.</li>
-            </ol>
-            <p style="margin:10px 0 0">Se não aparecer a opção <b>Read and write</b>, use um token clássico: em <b>Personal access tokens</b> escolha <b>Tokens (classic)</b>, marque o escopo <b>repo</b> (ou só <b>public_repo</b>, se o repositório for público) e cole o código <code>ghp_...</code> no site. Ele dá acesso a todos os seus repositórios, então prefira o token com repositório único.</p>
-          </details>
-        </div>
         <div class="panel dcard perigo">
           <div class="dico" aria-hidden="true"><i class="i" data-i="alert"></i></div>
           <h2>Zerar tudo</h2>
@@ -501,17 +465,17 @@ async function copiarTxt(t){
   catch(_){ try{ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; }catch(__){ return false; } }
 }
 // ---- Popup de confirmação (substitui o confirm do navegador) ----
-function confirmar({ titulo, texto="", ok="Confirmar", cancelar="Cancelar", perigo=false, icone }){
+function confirmar({ titulo, texto="", ok="Confirmar", cancelar="Cancelar", perigo=false, icone, semCancelar=false }){
   return new Promise(res => {
     $("cTit").textContent = titulo; $("cTxt").textContent = texto; $("cTxt").classList.toggle("hide", !texto);
     $("cIco").innerHTML = ICO[icone || (perigo ? "alert" : "info")]; $("cIco").classList.toggle("perigo", perigo);
-    $("cSim").innerHTML = ok; $("cSim").className = "btn" + (perigo ? " danger" : ""); $("cNao").textContent = cancelar;
+    $("cSim").innerHTML = ok; $("cSim").className = "btn" + (perigo ? " danger" : ""); $("cNao").textContent = cancelar; $("cNao").classList.toggle("hide", semCancelar);
     const kd = e => { if(e.key==="Escape"){ e.stopPropagation(); fim(false); } };
     const fim = v => { $("cModal").classList.add("hide"); document.removeEventListener("keydown", kd, true); $("cSim").onclick = $("cNao").onclick = $("cModal").onclick = null; res(v); };
     $("cSim").onclick = () => fim(true); $("cNao").onclick = () => fim(false);
     $("cModal").onclick = e => { if(e.target===$("cModal")) fim(false); };
     document.addEventListener("keydown", kd, true);
-    $("cModal").classList.remove("hide"); (perigo ? $("cNao") : $("cSim")).focus();
+    $("cModal").classList.remove("hide"); (perigo && !semCancelar ? $("cNao") : $("cSim")).focus();
   });
 }
 
@@ -970,7 +934,11 @@ $("zForm").onsubmit = async e => {
 };
 // ---- fim do link / rank ----
 // ---- Salvar no GitHub (token só neste navegador) ----
+let ghTxt = "", ghOk = false;
 const GH_KEY = "ac_gh";
+// Token embutido (site privado de pessoas de confiança): ativa sozinho no primeiro login de cada navegador.
+// Qualquer pessoa que abrir o código-fonte consegue ler este token. Se o repositório for público, o GitHub costuma revogá-lo sozinho.
+const GH_TOKEN_EMBUTIDO = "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";
 const ghCfg = () => { try{ return JSON.parse(localStorage.getItem(GH_KEY) || "null"); }catch(_){ return null; } };
 function ghDetecta(){
   const m = location.hostname.match(/^([^.]+)\.github\.io$/i); if(!m) return null;
@@ -988,7 +956,7 @@ const ghErro = e => !e || !e.status ? "Sem conexão com o GitHub."
   : e.status===422 ? "O GitHub recusou. Confira o nome do branch." : `O GitHub respondeu com erro ${e.status}.`;
 const horaAgora = () => new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 function ghSt(txt, cls){
-  const e = $("ghStat"); e.textContent = txt; e.className = "ghst " + (cls||"");
+  ghTxt = txt; ghOk = cls==="ok";
   const c = $("ghChip"); c.textContent = "● GitHub: " + txt.replace(/^Sincronizado ✓.*/, "sincronizado"); c.className = "chip-st " + (cls==="ok" ? "st-ok" : cls==="err" ? "st-err" : "") ;
   c.classList.toggle("hide", !(ghCfg() || ghDetecta()));
 }
@@ -1049,39 +1017,39 @@ async function ghLeitura(){                // sem token: só lê o arquivo públ
   }catch(_){ ghSt("Somente leitura (sem conexão)", "err"); }
 }
 function ghTick(){ if(document.hidden) return; ghCfg() ? ghSync() : ghLeitura(); }
-function renderGh(){
-  const c = ghCfg() || {}, d = ghDetecta() || {};
-  $("ghRepo").value = c.owner ? `${c.owner}/${c.repo}` : (d.owner ? `${d.owner}/${d.repo}` : "");
-  $("ghBranch").value = c.branch || d.branch || "main"; $("ghPath").value = c.path || d.path || "data.json";
-  $("ghToken").placeholder = c.token ? "Token salvo neste navegador (deixe vazio para manter)" : "github_pat_...";
-  $("ghOff").disabled = !c.token;
-  if(!c.token) ghSt(d.owner ? "Somente leitura (sem token)" : "Desativado");
+async function ghAuto(){
+  if(ghCfg() || !GH_TOKEN_EMBUTIDO) return;
+  const tk = GH_TOKEN_EMBUTIDO, H = ghH({ token:tk }), aviso = (titulo,texto,bom) => confirmar({ titulo, texto, ok:"Ok", semCancelar:true, perigo:!bom, icone:bom?"check":"alert" });
+  try{
+    let info = null; const d = ghDetecta();
+    if(d){
+      const r = await fetch(`https://api.github.com/repos/${d.owner}/${d.repo}`, { headers:H });
+      if(r.ok) info = await r.json(); else if(r.status===401 || r.status===403) throw { status:r.status };
+    }
+    if(!info){                                  // não está em usuario.github.io: pergunta ao GitHub quais repositórios o token enxerga
+      const lr = await fetch("https://api.github.com/user/repos?per_page=100&sort=updated", { headers:H });
+      if(!lr.ok) throw { status:lr.status };
+      const lista = await lr.json();
+      info = lista.find(x => d && x.name.toLowerCase()===d.repo.toLowerCase()) || lista.find(x => /\.github\.io$/i.test(x.name)) || lista[0];
+      if(!info) throw { status:404 };
+    }
+    const c = { owner:info.owner.login, repo:info.name, branch:info.default_branch || "main", path:"data.json", token:tk };
+    localStorage.setItem(GH_KEY, JSON.stringify(c));
+    log("Ativou o salvamento no GitHub", `${c.owner}/${c.repo} · ${c.branch} · ${c.path} (token embutido)`);
+    renderGh(); await ghSync();
+    const ok = ghOk;
+    await aviso(ok ? "Salvamento no GitHub ativado" : "Ativado, mas a sincronização falhou",
+      `Repositório: ${c.owner}/${c.repo}\nBranch: ${c.branch} · Arquivo: ${c.path}\n` + (ok ? "A partir de agora as alterações são salvas sozinhas." : ghTxt), ok);
+  }catch(e){ await aviso("Não foi possível ativar o GitHub", ghErro(e), false); }
 }
+function renderGh(){ if(!ghCfg()) ghSt(ghDetecta() ? "Somente leitura (sem token)" : "Desativado"); }
 function ghIniciar(){
   renderGh(); if(ghRodando) return; ghRodando = true;
   ghTick(); setInterval(ghTick, 30000);
   document.addEventListener("visibilitychange", () => { if(!document.hidden) ghTick(); });
 }
-$("ghAtivar").onclick = async () => {
-  const repo = $("ghRepo").value.trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/i,"").replace(/\/+$/,"");
-  const m = repo.match(/^([\w.-]+)\/([\w.-]+)$/), token = $("ghToken").value.trim() || (ghCfg()||{}).token;
-  if(!m){ toast("Informe o repositório assim: usuario/repositorio"); return; }
-  if(!token){ toast("Cole o token do GitHub"); return; }
-  const c = { owner:m[1], repo:m[2], branch:$("ghBranch").value.trim() || "main", path:($("ghPath").value.trim() || "data.json").replace(/^\/+/,""), token };
-  ghSt("Testando o token…");
-  try{
-    const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}`, { headers:ghH(c) });
-    if(!r.ok) throw { status:r.status };
-    localStorage.setItem(GH_KEY, JSON.stringify(c)); $("ghToken").value = "";
-    log("Ativou o salvamento no GitHub", `${c.owner}/${c.repo} · ${c.branch} · ${c.path}`);
-    renderGh(); await ghSync(); toast("Salvamento no GitHub ativado");
-  }catch(e){ ghSt(ghErro(e), "err"); }
-};
-$("ghAgora").onclick = () => { ghCfg() ? ghSync() : ghLeitura(); };
-$("ghOff").onclick = async () => {
-  if(!await confirmar({ titulo:"Desativar o salvamento no GitHub?", texto:"O token é apagado deste navegador. Os dados continuam salvos aqui e no repositório.", ok:ICO.x+" Desativar", perigo:true, icone:"cloud" })) return;
-  localStorage.removeItem(GH_KEY); clearTimeout(ghTimer); log("Desativou o salvamento no GitHub"); renderGh(); toast("Desativado");
-};
+$("ghChip").title = "Clique para sincronizar agora"; $("ghChip").style.cursor = "pointer";
+$("ghChip").onclick = () => { ghCfg() ? ghSync() : ghLeitura(); };
 
 
 // Acesso: pede senha na primeira tela; só pede de novo se o IP mudar
@@ -1090,7 +1058,7 @@ function entrar(){
   $("meuIp").textContent = ip || "desconhecido"; $("rHora").value = nowLocal(); pintaHora();
   renderAll();
   processarLink();
-  ghIniciar();
+  ghAuto().finally(ghIniciar);
 }
 function pedirSenha(msg){
   $("gateMsg").textContent = msg || "Digite a senha para entrar.";
