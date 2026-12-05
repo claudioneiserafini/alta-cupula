@@ -1,2 +1,2 @@
 # alta-cupula
-Data AltaCupula clan for 
+Data for AltaCupula clan
