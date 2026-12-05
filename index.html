@@ -193,6 +193,15 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
   .dt,.tm{display:inline;margin-left:6px}
   .bt{display:inline}
 }
+.ghform{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;text-align:left;margin:0 0 14px}
+.how{text-align:left;max-width:540px;margin:16px auto 0;color:var(--muted);font-size:.9rem}
+.how summary{cursor:pointer;color:var(--text);margin-bottom:8px}
+.how ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.how b,.how code{color:var(--text)}
+.ghst{font-size:.9rem;margin:0 0 14px;color:var(--muted)}
+.ghst.ok,.st-ok{color:var(--ok)}
+.ghst.err,.st-err{color:var(--danger)}
+.chip-st{font-size:.8rem;margin-right:10px}
 </style>
 </head>
 <body>
@@ -221,7 +230,7 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
         <button data-tab="historico"><i class="i" data-i="clock"></i>Histórico</button>
         <button data-tab="dados"><i class="i" data-i="db"></i>Dados</button>
       </nav>
-      <div class="who">IP <b id="meuIp">—</b><button class="btn ghost sm" id="sair"><i class="i" data-i="logout"></i>Sair</button></div>
+      <div class="who"><span id="ghChip" class="chip-st hide"></span>IP <b id="meuIp">—</b><button class="btn ghost sm" id="sair"><i class="i" data-i="logout"></i>Sair</button></div>
     </div>
 
     <!-- REGISTROS -->
@@ -348,6 +357,36 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
             <input type="file" id="file" accept="application/json" class="hide">
           </div>
         </div>
+        <div class="panel dcard">
+          <div class="dico" aria-hidden="true"><i class="i" data-i="cloud"></i></div>
+          <h2>Salvar no GitHub</h2>
+          <p class="hint">Os dados são gravados automaticamente no arquivo do repositório, sem botão. Quem tem o token escreve e sincroniza; quem não tem só lê. O token fica apenas neste navegador, nunca no código nem no repositório.</p>
+          <p class="ghst" id="ghStat">Desativado</p>
+          <div class="ghform">
+            <label>Repositório<input id="ghRepo" placeholder="usuario/repositorio" autocomplete="off"></label>
+            <label>Branch<input id="ghBranch" placeholder="main" autocomplete="off"></label>
+            <label>Arquivo de dados<input id="ghPath" placeholder="data.json" autocomplete="off"></label>
+            <label>Token do GitHub<input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+          </div>
+          <div class="actions">
+            <button class="btn" id="ghAtivar"><i class="i" data-i="check"></i>Ativar</button>
+            <button class="btn ghost" id="ghAgora"><i class="i" data-i="refresh"></i>Sincronizar agora</button>
+            <button class="btn ghost" id="ghOff"><i class="i" data-i="x"></i>Desativar</button>
+          </div>
+          <details class="how">
+            <summary>Como gerar o token</summary>
+            <ol>
+              <li>No GitHub, clique na sua foto e abra <b>Settings</b>.</li>
+              <li>No fim do menu da esquerda: <b>Developer settings</b>, depois <b>Personal access tokens</b> e <b>Fine-grained tokens</b>.</li>
+              <li>Clique em <b>Generate new token</b> e dê um nome, por exemplo <code>site-alta-cupula</code>.</li>
+              <li>Em <b>Expiration</b>, escolha a validade (por exemplo 90 dias).</li>
+              <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha só o repositório do site.</li>
+              <li>Em <b>Permissions</b>, clique em <b>Add permissions</b> e marque <b>Contents</b>. Ele passa a aparecer numa lista de permissões, com uma coluna <b>Access</b> que começa em <b>Read-only</b>. Troque para <b>Read and write</b>.</li>
+              <li>Clique em <b>Generate token</b>, copie o código (começa com <code>github_pat_</code>) e cole no campo acima. Ele só aparece uma vez.</li>
+            </ol>
+            <p style="margin:10px 0 0">Se não aparecer a opção <b>Read and write</b>, use um token clássico: em <b>Personal access tokens</b> escolha <b>Tokens (classic)</b>, marque o escopo <b>repo</b> (ou só <b>public_repo</b>, se o repositório for público) e cole o código <code>ghp_...</code> no site. Ele dá acesso a todos os seus repositórios, então prefira o token com repositório único.</p>
+          </details>
+        </div>
         <div class="panel dcard perigo">
           <div class="dico" aria-hidden="true"><i class="i" data-i="alert"></i></div>
           <h2>Zerar tudo</h2>
@@ -398,7 +437,8 @@ let ip = null;
 
 try { const s = JSON.parse(localStorage.getItem(K)); if (s && Array.isArray(s.membros) && Array.isArray(s.registros)) db = { historico: [], apagados: [], ...s }; } catch(e){}
 const saveLocal = () => { try { localStorage.setItem(K, JSON.stringify(db)); } catch(e){ toast("Não foi possível salvar no navegador"); } };
-const save = saveLocal;
+let ghTimer = null, ghBusy = false, ghDirty = false, ghRodando = false;
+const save = () => { saveLocal(); ghAgendar(); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = n => Number(n||0).toLocaleString("pt-BR");
@@ -451,7 +491,9 @@ const ICO = {
   pie:svgI('<path d="M21 12A9 9 0 1 1 12 3v9h9z"/>'),
   undo:svgI('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>'),
   logout:svgI('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
-  x:svgI('<path d="M6 6l12 12M18 6L6 18"/>')
+  x:svgI('<path d="M6 6l12 12M18 6L6 18"/>'),
+  cloud:svgI('<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 8.5H7z"/>'),
+  refresh:svgI('<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>')
 };
 const fmtD = iso => { const d=new Date(iso); return isNaN(d) ? "—" : `<span class="dt">${d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"})}</span><span class="tm">${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`; };
 async function copiarTxt(t){
@@ -608,14 +650,14 @@ $("pCampos").addEventListener("input", e => {
 $("pCampos").addEventListener("change", e => {
   const i = e.target, [id,c] = i.dataset.p.split("."), v = i.value.trim()==="" ? 0 : parseValor(i.value);
   if(isNaN(v)){ toast("Valor inválido. Use por exemplo 500, 500k ou 1m"); i.value = preco(id,c)||""; i.dispatchEvent(new Event("input",{bubbles:true})); return; }
-  db.precos = db.precos || {}; db.precos[id] = { ...(db.precos[id]||{}), [c]:v };
+  db.precos = db.precos || {}; db.precos[id] = { ...(db.precos[id]||{}), [c]:v }; db.precosT = Date.now();
   i.value = v || ""; i.dispatchEvent(new Event("input",{bubbles:true}));
   log("Alterou preço", `${PR_NOME[id]} ${corNome(id,c).toLowerCase()}: ${nf(v)}`);
   atualizaTotal(); renderK(); toast("Preço salvo");
 });
 $("pPadrao").onclick = async () => {
   if(!await confirmar({ titulo:"Restaurar preços padrão?", texto:"Todos os preços voltam aos valores padrão.", ok:ICO.undo+" Restaurar", icone:"undo" })) return;
-  db.precos = JSON.parse(JSON.stringify(PRECOS_PADRAO)); db.precosV = 2;
+  db.precos = JSON.parse(JSON.stringify(PRECOS_PADRAO)); db.precosV = 2; db.precosT = Date.now();
   renderPrecos(); log("Restaurou preços padrão"); atualizaTotal(); renderK(); toast("Preços padrão restaurados");
 };
 function precosAbrir(a){
@@ -806,14 +848,17 @@ async function desempacotar(t){
   return JSON.parse(new TextDecoder().decode(out));
 }
 function mergeDB(a,b){
+  const z = Math.max(a.zerarT||0, b.zerarT||0);                       // "Zerar tudo" descarta histórico mais antigo
   const ap = new Set([...(a.apagados||[]), ...(b.apagados||[])]);
   const un = (x,y) => { const m = new Map(); [...(x||[]),...(y||[])].forEach(i=>{ if(i && i.k && !ap.has(i.k)) m.set(i.k, i); }); return [...m.values()]; };
-  const hm = new Map(); [...(a.historico||[]),...(b.historico||[])].forEach(h=>hm.set(h.t+"|"+h.ip+"|"+h.acao+"|"+h.det, h));
+  const hm = new Map(); [...(a.historico||[]),...(b.historico||[])].forEach(h=>{ if(h && (Date.parse(h.t)||0) >= z) hm.set(h.t+"|"+h.ip+"|"+h.acao+"|"+h.det, h); });
+  const pb = (b.precosT||0) > (a.precosT||0) ? b : a;                 // preços: vale o alterado por último
   return { membros:un(a.membros,b.membros), registros:un(a.registros,b.registros),
-    historico:[...hm.values()].sort((x,y)=>x.t.localeCompare(y.t)).slice(-2000), apagados:[...ap] };
+    historico:[...hm.values()].sort((x,y)=>x.t.localeCompare(y.t)).slice(-2000), apagados:[...ap],
+    zerarT:z, precos:pb.precos || a.precos || b.precos || {}, precosT:Math.max(a.precosT||0, b.precosT||0), precosV:pb.precosV || a.precosV || b.precosV };
 }
 async function gerarLink(comHist, aba){
-  const dados = { membros:db.membros, registros:db.registros.map(({player,...r})=>r), historico: comHist ? db.historico : [], apagados:db.apagados||[], precos:db.precos||{} };
+  const dados = { membros:db.membros, registros:db.registros.map(({player,...r})=>r), historico: comHist ? db.historico : [], apagados:db.apagados||[], precos:db.precos||{}, precosT:db.precosT||0, precosV:db.precosV, zerarT:db.zerarT||0 };
   let h = "#d=" + await empacotar(dados);
   if(aba) h += "&t=" + aba;
   return location.origin + location.pathname + h;
@@ -845,8 +890,7 @@ async function processarLink(){
       if(await confirmar({ titulo:"Mesclar dados do link?", texto:`O link traz ${n}.\nNada será apagado dos seus dados.`, ok:ICO.link+" Mesclar", icone:"link" })){
         x.registros.forEach(r=>{ r.player = (r.players||[]).join(" + "); });
         const antes = db.membros.length + db.registros.length;
-        const temPr = o => Object.values(o||{}).some(g=>Object.values(g||{}).some(v=>+v>0));
-        db = { ...mergeDB(db, x), precos: temPr(db.precos) ? db.precos : (x.precos || db.precos || {}) };
+        db = { ...db, ...mergeDB(db, x) };
         const novos = db.membros.length + db.registros.length - antes;
         log("Importou dados de link", `${novos} item(ns) novo(s)`);
         renderAll(); toast(novos ? `${novos} item(ns) novo(s) adicionados` : "Nada novo no link");
@@ -921,10 +965,124 @@ $("zForm").onsubmit = async e => {
   if(await sha($("zPw").value) !== HASH){ $("zErr").textContent = "Senha incorreta."; log("Senha incorreta", "tentativa de zerar tudo"); $("zPw").select(); return; }
   baixar(`backup-antes-de-zerar-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(db,null,2), "application/json");
   const mortos = [...db.membros, ...db.registros].map(i=>i.k);
-  db = { membros:[], registros:[], historico:[], apagados:[...(db.apagados||[]), ...mortos], precos:JSON.parse(JSON.stringify(PRECOS_PADRAO)), precosV:2 };
+  db = { membros:[], registros:[], historico:[], apagados:[...(db.apagados||[]), ...mortos], precos:JSON.parse(JSON.stringify(PRECOS_PADRAO)), precosV:2, precosT:Date.now(), zerarT:Date.now() };
   $("zModal").classList.add("hide"); log("Zerou tudo", "todos os dados foram apagados"); renderAll(); toast("Tudo zerado");
 };
 // ---- fim do link / rank ----
+// ---- Salvar no GitHub (token só neste navegador) ----
+const GH_KEY = "ac_gh";
+const ghCfg = () => { try{ return JSON.parse(localStorage.getItem(GH_KEY) || "null"); }catch(_){ return null; } };
+function ghDetecta(){
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i); if(!m) return null;
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return { owner:m[1], repo:(seg && !/\.html?$/i.test(seg)) ? seg : `${m[1]}.github.io`, branch:"main", path:"data.json" };
+}
+const ghH = c => ({ "Authorization":"Bearer "+c.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" });
+const ghUrl = c => `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;
+const toB64 = t => { const u=new TextEncoder().encode(t); let r=""; for(let i=0;i<u.length;i+=0x8000) r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(r); };
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")), c=>c.charCodeAt(0)));
+const ghErro = e => !e || !e.status ? "Sem conexão com o GitHub."
+  : e.status===401 ? "Token inválido ou expirado."
+  : e.status===403 ? "Sem permissão (ou limite de uso). O token precisa de Contents: Read and write neste repositório."
+  : e.status===404 ? "Repositório, branch ou arquivo não encontrado (ou o token não tem acesso a ele)."
+  : e.status===422 ? "O GitHub recusou. Confira o nome do branch." : `O GitHub respondeu com erro ${e.status}.`;
+const horaAgora = () => new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+function ghSt(txt, cls){
+  const e = $("ghStat"); e.textContent = txt; e.className = "ghst " + (cls||"");
+  const c = $("ghChip"); c.textContent = "● GitHub: " + txt.replace(/^Sincronizado ✓.*/, "sincronizado"); c.className = "chip-st " + (cls==="ok" ? "st-ok" : cls==="err" ? "st-err" : "") ;
+  c.classList.toggle("hide", !(ghCfg() || ghDetecta()));
+}
+const ss = o => JSON.stringify(o, (k,v) => v && typeof v==="object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}) : v);
+function canon(d){
+  const o = (arr,f) => [...(arr||[])].sort((x,y)=>String(f(x)).localeCompare(String(f(y))));
+  return ss({ m:o(d.membros,x=>x.k), r:o(d.registros,x=>x.k), h:o(d.historico,h=>h.t+"|"+h.ip+"|"+h.acao+"|"+h.det),
+    a:[...new Set(d.apagados||[])].sort(), p:d.precos||{}, pt:d.precosT||0, z:d.zerarT||0 });
+}
+const ghSaida = () => ({ versao:1, atualizado:new Date().toISOString(), membros:db.membros, registros:db.registros, historico:db.historico,
+  apagados:db.apagados||[], precos:db.precos||{}, precosT:db.precosT||0, precosV:db.precosV, zerarT:db.zerarT||0 });
+function ghAplica(d){                      // mescla o que veio do GitHub; devolve true se mudou algo aqui
+  if(!d || !Array.isArray(d.membros) || !Array.isArray(d.registros)) throw { status:0 };
+  d.historico = d.historico || [];
+  const antes = canon(db), novo = { ...db, ...mergeDB(db, d) };
+  if(canon(novo) === antes) return false;
+  db = novo; saveLocal(); renderAll(); return true;
+}
+async function ghLer(c){
+  const u = ghUrl(c) + `?ref=${encodeURIComponent(c.branch)}&_=${Date.now()}`;
+  const r = await fetch(u, { headers:ghH(c), cache:"no-store" });
+  if(r.status===404) return { dados:null, sha:null };
+  if(!r.ok) throw { status:r.status };
+  const j = await r.json(); let txt;
+  if(j.content && j.encoding==="base64") txt = fromB64(j.content);
+  else { const r2 = await fetch(u, { headers:{ ...ghH(c), "Accept":"application/vnd.github.raw+json" }, cache:"no-store" }); if(!r2.ok) throw { status:r2.status }; txt = await r2.text(); }
+  return { dados:JSON.parse(txt), sha:j.sha };
+}
+function ghAgendar(){ if(!ghCfg()) return; clearTimeout(ghTimer); ghTimer = setTimeout(ghSync, 2500); }
+async function ghSync(){
+  const c = ghCfg(); if(!c) return;
+  if(ghBusy){ ghDirty = true; return; }
+  ghBusy = true; ghSt("Sincronizando…");
+  try{
+    for(let t=0; t<4; t++){
+      const { dados, sha } = await ghLer(c);
+      if(dados) ghAplica(dados);                                   // traz o que os outros fizeram
+      if(dados && canon(db) === canon({ ...dados, historico:dados.historico||[] })){ break; }   // nada novo para enviar
+      const corpo = { message:`Atualização do site (${new Date().toLocaleString("pt-BR")})`, content:toB64(JSON.stringify(ghSaida(),null,1)), branch:c.branch };
+      if(sha) corpo.sha = sha;
+      const r = await fetch(ghUrl(c), { method:"PUT", headers:{ ...ghH(c), "Content-Type":"application/json" }, body:JSON.stringify(corpo) });
+      if(r.ok) break;
+      if((r.status===409 || r.status===422) && t<3) continue;     // alguém salvou antes de nós: lê de novo e tenta outra vez
+      throw { status:r.status };
+    }
+    ghSt(`Sincronizado ✓ às ${horaAgora()}`, "ok");
+  }catch(e){ ghSt(ghErro(e), "err"); }
+  ghBusy = false;
+  if(ghDirty){ ghDirty = false; ghAgendar(); }
+}
+async function ghLeitura(){                // sem token: só lê o arquivo público do repositório
+  const c = ghCfg() || ghDetecta(); if(!c || c.token) return;
+  try{
+    const r = await fetch(`https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/${c.path}?t=${Date.now()}`, { cache:"no-store" });
+    if(r.status===404){ ghSt("Somente leitura (ainda não há arquivo de dados)"); return; }
+    if(!r.ok) throw 0;
+    ghAplica(await r.json()); ghSt(`Somente leitura · atualizado às ${horaAgora()}`, "ok");
+  }catch(_){ ghSt("Somente leitura (sem conexão)", "err"); }
+}
+function ghTick(){ if(document.hidden) return; ghCfg() ? ghSync() : ghLeitura(); }
+function renderGh(){
+  const c = ghCfg() || {}, d = ghDetecta() || {};
+  $("ghRepo").value = c.owner ? `${c.owner}/${c.repo}` : (d.owner ? `${d.owner}/${d.repo}` : "");
+  $("ghBranch").value = c.branch || d.branch || "main"; $("ghPath").value = c.path || d.path || "data.json";
+  $("ghToken").placeholder = c.token ? "Token salvo neste navegador (deixe vazio para manter)" : "github_pat_...";
+  $("ghOff").disabled = !c.token;
+  if(!c.token) ghSt(d.owner ? "Somente leitura (sem token)" : "Desativado");
+}
+function ghIniciar(){
+  renderGh(); if(ghRodando) return; ghRodando = true;
+  ghTick(); setInterval(ghTick, 30000);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) ghTick(); });
+}
+$("ghAtivar").onclick = async () => {
+  const repo = $("ghRepo").value.trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/i,"").replace(/\/+$/,"");
+  const m = repo.match(/^([\w.-]+)\/([\w.-]+)$/), token = $("ghToken").value.trim() || (ghCfg()||{}).token;
+  if(!m){ toast("Informe o repositório assim: usuario/repositorio"); return; }
+  if(!token){ toast("Cole o token do GitHub"); return; }
+  const c = { owner:m[1], repo:m[2], branch:$("ghBranch").value.trim() || "main", path:($("ghPath").value.trim() || "data.json").replace(/^\/+/,""), token };
+  ghSt("Testando o token…");
+  try{
+    const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}`, { headers:ghH(c) });
+    if(!r.ok) throw { status:r.status };
+    localStorage.setItem(GH_KEY, JSON.stringify(c)); $("ghToken").value = "";
+    log("Ativou o salvamento no GitHub", `${c.owner}/${c.repo} · ${c.branch} · ${c.path}`);
+    renderGh(); await ghSync(); toast("Salvamento no GitHub ativado");
+  }catch(e){ ghSt(ghErro(e), "err"); }
+};
+$("ghAgora").onclick = () => { ghCfg() ? ghSync() : ghLeitura(); };
+$("ghOff").onclick = async () => {
+  if(!await confirmar({ titulo:"Desativar o salvamento no GitHub?", texto:"O token é apagado deste navegador. Os dados continuam salvos aqui e no repositório.", ok:ICO.x+" Desativar", perigo:true, icone:"cloud" })) return;
+  localStorage.removeItem(GH_KEY); clearTimeout(ghTimer); log("Desativou o salvamento no GitHub"); renderGh(); toast("Desativado");
+};
+
 
 // Acesso: pede senha na primeira tela; só pede de novo se o IP mudar
 function entrar(){
@@ -932,6 +1090,7 @@ function entrar(){
   $("meuIp").textContent = ip || "desconhecido"; $("rHora").value = nowLocal(); pintaHora();
   renderAll();
   processarLink();
+  ghIniciar();
 }
 function pedirSenha(msg){
   $("gateMsg").textContent = msg || "Digite a senha para entrar.";
