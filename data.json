@@ -1,7 +1,43 @@
 {
  "versao": 1,
- "atualizado": "2026-12-05T23:54:08.352Z",
+ "atualizado": "2026-12-05T23:56:35.253Z",
  "membros": [
+  {
+   "k": "mx7ux74p7x0y",
+   "nome": "Redondin",
+   "id": "30727364",
+   "ip": "45.160.207.211"
+  },
+  {
+   "k": "mx7uxezp80id",
+   "nome": "Kiedis",
+   "id": "38284796",
+   "ip": "45.160.207.211"
+  },
+  {
+   "k": "mx7uxje62898",
+   "nome": "Pam",
+   "id": "71393200",
+   "ip": "45.160.207.211"
+  },
+  {
+   "k": "mx7uxpcc2crh",
+   "nome": "Garith",
+   "id": "93446633",
+   "ip": "45.160.207.211"
+  },
+  {
+   "k": "mx7uxut0hsvb",
+   "nome": "Gabre",
+   "id": "15136795",
+   "ip": "45.160.207.211"
+  },
+  {
+   "k": "mx7uy4g8hf73",
+   "nome": "Itachi Winters",
+   "id": "89341527",
+   "ip": "45.160.207.211"
+  },
   {
    "k": "mx0sokugyt1s",
    "nome": "Kiedis",
@@ -91,6 +127,48 @@
    "det": "entrou com a senha"
   },
   {
+   "t": "2026-12-03T17:56:27.151Z",
+   "ip": "45.160.207.211",
+   "acao": "Zerou tudo",
+   "det": "todos os dados foram apagados"
+  },
+  {
+   "t": "2026-12-03T17:57:07.801Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Redondin (ID 30727364)"
+  },
+  {
+   "t": "2026-12-03T17:57:17.989Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-12-03T17:57:23.694Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Pam (ID 71393200)"
+  },
+  {
+   "t": "2026-12-03T17:57:31.404Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Garith (ID 93446633)"
+  },
+  {
+   "t": "2026-12-03T17:57:38.484Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Gabre (ID 15136795)"
+  },
+  {
+   "t": "2026-12-03T17:57:50.984Z",
+   "ip": "45.160.207.211",
+   "acao": "Membro adicionado",
+   "det": "Itachi Winters (ID 89341527)"
+  },
+  {
    "t": "2026-12-05T23:38:37.862Z",
    "ip": "45.160.207.195",
    "acao": "IP alterado",
@@ -113,6 +191,18 @@
    "ip": "45.160.207.195",
    "acao": "Registro adicionado",
    "det": "1 player(s): Kiedis | dinheiro 1000 | itens 0 | total 1000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a Pam"
+  },
+  {
+   "t": "2026-12-05T23:47:52.354Z",
+   "ip": "45.160.207.195",
+   "acao": "IP alterado",
+   "det": "de 45.160.207.211 para 45.160.207.195"
+  },
+  {
+   "t": "2026-12-05T23:47:55.741Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
   },
   {
    "t": "2026-12-05T23:52:02.577Z",
@@ -143,9 +233,22 @@
    "ip": "45.160.207.195",
    "acao": "Registro adicionado",
    "det": "1 player(s): Pam | dinheiro 1000000 | itens 0 | total 1000000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a Redondin"
+  },
+  {
+   "t": "2026-12-05T23:56:34.617Z",
+   "ip": "45.160.207.195",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
   }
  ],
  "apagados": [
+  "mx0vqlpmluzr",
+  "mx0qemzvicy1",
+  "mx0qf5s0elmt",
+  "mx7h81vajsi2",
+  "mx7htnw4t0hj",
+  "mx7i0zu873gr",
+  "mx7i4oszii5z",
   "mxb20nvrjtst"
  ],
  "precos": {
