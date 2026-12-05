@@ -1,0 +1,144 @@
+{
+ "versao": 1,
+ "atualizado": "2026-12-05T23:52:03.012Z",
+ "membros": [
+  {
+   "k": "mx0sokugyt1s",
+   "nome": "Kiedis",
+   "id": "38284796",
+   "ip": "45.178.58.246"
+  },
+  {
+   "k": "mx0sqew537m9",
+   "nome": "Pam",
+   "id": "71393200",
+   "ip": "45.178.58.246"
+  },
+  {
+   "k": "mx0sqm2e57c7",
+   "nome": "Redondin",
+   "id": "30727364",
+   "ip": "45.178.58.246"
+  }
+ ],
+ "registros": [
+  {
+   "k": "mxb20nvrjtst",
+   "players": [
+    "Kiedis"
+   ],
+   "player": "Kiedis",
+   "valor": 1000,
+   "vi": 0,
+   "total": 1000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "Pam",
+   "hora": "2026-12-05T20:39",
+   "ip": "45.160.207.195"
+  }
+ ],
+ "historico": [
+  {
+   "t": "2026-11-28T19:15:43.544Z",
+   "ip": "45.178.58.246",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-11-28T19:20:03.208Z",
+   "ip": "45.178.58.246",
+   "acao": "Membro adicionado",
+   "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-11-28T19:21:28.805Z",
+   "ip": "45.178.58.246",
+   "acao": "Membro adicionado",
+   "det": "Pam (ID 71393200)"
+  },
+  {
+   "t": "2026-11-28T19:21:38.102Z",
+   "ip": "45.178.58.246",
+   "acao": "Membro adicionado",
+   "det": "Redondin (ID 30727364)"
+  },
+  {
+   "h": "mx7h1qy8ow1n",
+   "t": "2026-12-03T11:28:45.488Z",
+   "ip": "45.160.207.211",
+   "acao": "IP alterado",
+   "det": "de 45.178.58.246 para 45.160.207.211"
+  },
+  {
+   "h": "mx7h1uy0ltj8",
+   "t": "2026-12-03T11:28:50.664Z",
+   "ip": "45.160.207.211",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-05T23:38:37.862Z",
+   "ip": "45.160.207.195",
+   "acao": "IP alterado",
+   "det": "de 45.160.207.211 para 45.160.207.195"
+  },
+  {
+   "t": "2026-12-05T23:38:41.479Z",
+   "ip": "45.160.207.195",
+   "acao": "Senha incorreta",
+   "det": "tentativa de acesso"
+  },
+  {
+   "t": "2026-12-05T23:38:44.544Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-05T23:39:05.319Z",
+   "ip": "45.160.207.195",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Kiedis | dinheiro 1000 | itens 0 | total 1000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a Pam"
+  },
+  {
+   "t": "2026-12-05T23:52:02.577Z",
+   "ip": "45.160.207.195",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json"
+  }
+ ],
+ "apagados": [],
+ "precos": {
+  "reag": {
+   "v": 10000,
+   "r": 50000
+  },
+  "mac": {
+   "v": 30000,
+   "r": 60000,
+   "d": 150000
+  },
+  "chave": {
+   "v": 10000,
+   "r": 40000,
+   "d": 80000
+  }
+ },
+ "precosT": 0,
+ "precosV": 2,
+ "zerarT": 0
+}
