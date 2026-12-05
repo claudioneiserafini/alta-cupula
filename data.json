@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-05T23:53:40.207Z",
+ "atualizado": "2026-12-05T23:54:08.352Z",
  "membros": [
   {
    "k": "mx0sokugyt1s",
@@ -21,7 +21,36 @@
    "ip": "45.178.58.246"
   }
  ],
- "registros": [],
+ "registros": [
+  {
+   "k": "mxb2jxpa1fod",
+   "players": [
+    "Pam"
+   ],
+   "player": "Pam",
+   "valor": 1000000,
+   "vi": 0,
+   "total": 1000000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "Redondin",
+   "hora": "2026-12-05T20:54",
+   "ip": "45.160.207.195"
+  }
+ ],
  "historico": [
   {
    "t": "2026-11-28T19:15:43.544Z",
@@ -108,6 +137,12 @@
    "ip": "45.160.207.195",
    "acao": "Ativou o salvamento no GitHub",
    "det": "claudioneiserafini/alta-cupula · main · data.json"
+  },
+  {
+   "t": "2026-12-05T23:54:04.510Z",
+   "ip": "45.160.207.195",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Pam | dinheiro 1000000 | itens 0 | total 1000000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a Redondin"
   }
  ],
  "apagados": [
