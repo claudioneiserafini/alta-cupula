@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-05T23:52:03.012Z",
+ "atualizado": "2026-12-05T23:53:40.207Z",
  "membros": [
   {
    "k": "mx0sokugyt1s",
@@ -21,36 +21,7 @@
    "ip": "45.178.58.246"
   }
  ],
- "registros": [
-  {
-   "k": "mxb20nvrjtst",
-   "players": [
-    "Kiedis"
-   ],
-   "player": "Kiedis",
-   "valor": 1000,
-   "vi": 0,
-   "total": 1000,
-   "reag": {
-    "v": 0,
-    "r": 0,
-    "d": 0
-   },
-   "mac": {
-    "v": 0,
-    "r": 0,
-    "d": 0
-   },
-   "chave": {
-    "v": 0,
-    "r": 0,
-    "d": 0
-   },
-   "quem": "Pam",
-   "hora": "2026-12-05T20:39",
-   "ip": "45.160.207.195"
-  }
- ],
+ "registros": [],
  "historico": [
   {
    "t": "2026-11-28T19:15:43.544Z",
@@ -119,9 +90,29 @@
    "ip": "45.160.207.195",
    "acao": "Ativou o salvamento no GitHub",
    "det": "claudioneiserafini/alta-cupula · main · data.json"
+  },
+  {
+   "t": "2026-12-05T23:52:54.705Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-05T23:53:01.637Z",
+   "ip": "45.160.207.195",
+   "acao": "Registro removido",
+   "det": "Kiedis | total 1.000"
+  },
+  {
+   "t": "2026-12-05T23:53:39.830Z",
+   "ip": "45.160.207.195",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json"
   }
  ],
- "apagados": [],
+ "apagados": [
+  "mxb20nvrjtst"
+ ],
  "precos": {
   "reag": {
    "v": 10000,
