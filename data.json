@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:16:20.687Z",
+ "atualizado": "2026-12-06T00:16:58.062Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -55,6 +55,12 @@
    "nome": "Samuraybr",
    "id": "30177720",
    "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxb3dbex3yfx",
+   "nome": "NeslOk",
+   "id": "70661277",
+   "ip": "45.160.207.195"
   }
  ],
  "registros": [],
@@ -494,16 +500,22 @@
    "det": "Sapobolha (ID 45505968)"
   },
   {
+   "t": "2026-12-06T00:16:17.780Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "Samuraybr (ID 30177720)"
+  },
+  {
    "t": "2026-12-06T00:16:35.726Z",
    "ip": "45.160.207.195",
    "acao": "Membro removido",
    "det": "Kelson (ID 70661277)"
   },
   {
-   "t": "2026-12-06T00:16:17.780Z",
-   "ip": "191.36.195.198",
+   "t": "2026-12-06T00:16:55.305Z",
+   "ip": "45.160.207.195",
    "acao": "Membro adicionado",
-   "det": "Samuraybr (ID 30177720)"
+   "det": "NeslOk (ID 70661277)"
   }
  ],
  "apagados": [
