@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:14:28.585Z",
+ "atualizado": "2026-12-06T00:14:38.239Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -24,6 +24,12 @@
    "k": "mxb3a3tolf2h",
    "nome": "Garith",
    "id": "93446633",
+   "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3abmgp9g3",
+   "nome": "Gabre",
+   "id": "15136795",
    "ip": "45.160.207.195"
   }
  ],
@@ -432,6 +438,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "Garith (ID 93446633)"
+  },
+  {
+   "t": "2026-12-06T00:14:35.608Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "Gabre (ID 15136795)"
   }
  ],
  "apagados": [
