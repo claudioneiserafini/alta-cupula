@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:14:46.082Z",
+ "atualizado": "2026-12-06T00:14:58.363Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -36,6 +36,12 @@
    "k": "mxb3ahh3g9l9",
    "nome": "NefALL",
    "id": "40515866",
+   "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3aqfd0nqt",
+   "nome": "Koda",
+   "id": "89780997",
    "ip": "45.160.207.195"
   }
  ],
@@ -456,6 +462,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "NefALL (ID 40515866)"
+  },
+  {
+   "t": "2026-12-06T00:14:54.793Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "Koda (ID 89780997)"
   }
  ],
  "apagados": [
