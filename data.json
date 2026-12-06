@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T04:45:25.062Z",
+ "atualizado": "2026-12-06T05:10:28.844Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -85,6 +85,12 @@
    "nome": "Cafetones",
    "id": "40575043",
    "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxbdurw6gdji",
+   "nome": "rcbueno",
+   "id": "28661319",
+   "ip": "201.43.172.81"
   }
  ],
  "registros": [
@@ -937,6 +943,12 @@
    "ip": "191.36.195.198",
    "acao": "Registro adicionado",
    "det": "1 player(s): Samuraybr | dinheiro 110000 | itens 0 | total 110000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
+  },
+  {
+   "t": "2026-12-06T05:10:25.974Z",
+   "ip": "201.43.172.81",
+   "acao": "Membro adicionado",
+   "det": "rcbueno (ID 28661319)"
   }
  ],
  "apagados": [
