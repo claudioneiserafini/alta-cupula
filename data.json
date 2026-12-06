@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:47:13.146Z",
+ "atualizado": "2026-12-06T00:47:49.226Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -72,6 +72,12 @@
    "k": "mxb3pou6hekn",
    "nome": "henri",
    "id": "87655829",
+   "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxb4gzop1ctm",
+   "nome": "Pimposinho",
+   "id": "34269964",
    "ip": "191.36.195.198"
   }
  ],
@@ -576,6 +582,12 @@
    "ip": "191.36.195.198",
    "acao": "Registro removido",
    "det": "PIT Kiedis | total 5.180.000"
+  },
+  {
+   "t": "2026-12-06T00:47:46.345Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "Pimposinho (ID 34269964)"
   }
  ],
  "apagados": [
