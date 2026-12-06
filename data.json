@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T05:10:28.844Z",
+ "atualizado": "2026-12-06T05:10:59.321Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -90,6 +90,12 @@
    "k": "mxbdurw6gdji",
    "nome": "rcbueno",
    "id": "28661319",
+   "ip": "201.43.172.81"
+  },
+  {
+   "k": "mxbdvfeqhqtl",
+   "nome": "Loiro",
+   "id": "93803041",
    "ip": "201.43.172.81"
   }
  ],
@@ -949,6 +955,12 @@
    "ip": "201.43.172.81",
    "acao": "Membro adicionado",
    "det": "rcbueno (ID 28661319)"
+  },
+  {
+   "t": "2026-12-06T05:10:56.450Z",
+   "ip": "201.43.172.81",
+   "acao": "Membro adicionado",
+   "det": "Loiro (ID 93803041)"
   }
  ],
  "apagados": [
