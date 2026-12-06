@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:16:58.062Z",
+ "atualizado": "2026-12-06T00:17:25.057Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -60,6 +60,12 @@
    "k": "mxb3dbex3yfx",
    "nome": "NeslOk",
    "id": "70661277",
+   "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3dvmmo22h",
+   "nome": "DuraN",
+   "id": "93649842",
    "ip": "45.160.207.195"
   }
  ],
@@ -516,6 +522,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "NeslOk (ID 70661277)"
+  },
+  {
+   "t": "2026-12-06T00:17:21.502Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "DuraN (ID 93649842)"
   }
  ],
  "apagados": [
