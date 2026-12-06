@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T05:22:20.835Z",
+ "atualizado": "2026-12-06T05:32:42.440Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -391,6 +391,34 @@
    "quem": "",
    "hora": "2026-12-06T02:21",
    "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxbencs2crm7",
+   "players": [
+    "Gabre"
+   ],
+   "player": "Gabre",
+   "valor": 175000,
+   "vi": 0,
+   "total": 175000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "",
+   "hora": "2026-12-06T02:32",
+   "ip": "201.43.172.81"
   }
  ],
  "historico": [
@@ -1043,6 +1071,12 @@
    "ip": "191.36.195.198",
    "acao": "Membro adicionado",
    "det": "Saga (ID 78337768)"
+  },
+  {
+   "t": "2026-12-06T05:32:39.410Z",
+   "ip": "201.43.172.81",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Gabre | dinheiro 175000 | itens 0 | total 175000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
   }
  ],
  "apagados": [
