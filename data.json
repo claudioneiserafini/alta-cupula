@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:14:58.363Z",
+ "atualizado": "2026-12-06T00:15:40.647Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -42,6 +42,12 @@
    "k": "mxb3aqfd0nqt",
    "nome": "Koda",
    "id": "89780997",
+   "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3bnki1olo",
+   "nome": "Kelson",
+   "id": "70661277",
    "ip": "45.160.207.195"
   }
  ],
@@ -468,6 +474,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "Koda (ID 89780997)"
+  },
+  {
+   "t": "2026-12-06T00:15:37.746Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "Kelson (ID 70661277)"
   }
  ],
  "apagados": [
