@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:20:33.271Z",
+ "atualizado": "2026-12-06T00:21:59.203Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -69,7 +69,36 @@
    "ip": "45.160.207.195"
   }
  ],
- "registros": [],
+ "registros": [
+  {
+   "k": "mxb3jrnbdhwq",
+   "players": [
+    "PIT Kiedis"
+   ],
+   "player": "PIT Kiedis",
+   "valor": 5000000,
+   "vi": 180000,
+   "total": 5180000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 3,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "PIT Pam",
+   "hora": "2026-12-05T21:21",
+   "ip": "45.160.207.195"
+  }
+ ],
  "historico": [
   {
    "t": "2026-11-28T19:15:43.544Z",
@@ -540,10 +569,15 @@
    "ip": "191.36.195.198",
    "acao": "Membro removido",
    "det": "Batman (ID 79647355)"
+  },
+  {
+   "t": "2026-12-06T00:21:56.279Z",
+   "ip": "45.160.207.195",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): PIT Kiedis | dinheiro 5000000 | itens 180000 | total 5180000 | reagente V0/R0/D0 | maconha V0/R3/D0 | chaves V0/R0/D0 | entregue a PIT Pam"
   }
  ],
  "apagados": [
-  "mxb20nvrjtst",
   "mx0vqlpmluzr",
   "mx0qemzvicy1",
   "mx0qf5s0elmt",
@@ -551,6 +585,7 @@
   "mx7htnw4t0hj",
   "mx7i0zu873gr",
   "mx7i4oszii5z",
+  "mxb20nvrjtst",
   "mxb2jxpa1fod",
   "mx0sokugyt1s",
   "mx0sqew537m9",
