@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:26:36.264Z",
+ "atualizado": "2026-12-06T00:30:10.162Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -587,6 +587,18 @@
    "ip": "191.36.195.198",
    "acao": "Membro adicionado",
    "det": "henri (ID 87655829)"
+  },
+  {
+   "t": "2026-12-06T00:30:08.983Z",
+   "ip": "191.36.195.198",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:30:09.698Z",
+   "ip": "191.36.195.198",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
   }
  ],
  "apagados": [
