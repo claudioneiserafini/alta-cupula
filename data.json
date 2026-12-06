@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:16:38.815Z",
+ "atualizado": "2026-12-06T00:16:20.687Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -48,6 +48,12 @@
    "k": "mxb3c2lh35kf",
    "nome": "Sapobolha",
    "id": "45505968",
+   "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxb3cigkkad3",
+   "nome": "Samuraybr",
+   "id": "30177720",
    "ip": "191.36.195.198"
   }
  ],
@@ -492,6 +498,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro removido",
    "det": "Kelson (ID 70661277)"
+  },
+  {
+   "t": "2026-12-06T00:16:17.780Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "Samuraybr (ID 30177720)"
   }
  ],
  "apagados": [
