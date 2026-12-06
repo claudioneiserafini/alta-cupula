@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T03:20:55.659Z",
+ "atualizado": "2026-12-06T03:21:25.514Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -199,6 +199,36 @@
    "quem": "PIT Redondin",
    "hora": "2026-12-05T23:45",
    "ip": "201.43.172.81"
+  },
+  {
+   "k": "mxb9yivmzgab",
+   "players": [
+    "Cafetones",
+    "Gabre",
+    "Garith"
+   ],
+   "player": "Cafetones + Gabre + Garith",
+   "valor": 460000,
+   "vi": 0,
+   "total": 460000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "",
+   "hora": "2026-12-06T00:21",
+   "ip": "191.36.195.198"
   }
  ],
  "historico": [
@@ -797,6 +827,12 @@
    "ip": "191.36.195.198",
    "acao": "Membro adicionado",
    "det": "Cafetones (ID 40575043)"
+  },
+  {
+   "t": "2026-12-06T03:21:22.450Z",
+   "ip": "191.36.195.198",
+   "acao": "Registro adicionado",
+   "det": "3 player(s): Cafetones + Gabre + Garith | dinheiro 460000 | itens 0 | total 460000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
   }
  ],
  "apagados": [
