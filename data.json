@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:12:16.345Z",
+ "atualizado": "2026-12-06T00:12:16.911Z",
  "membros": [],
  "registros": [],
  "historico": [
@@ -85,6 +85,42 @@
    "det": "Itachi Winters (ID 89341527)"
   },
   {
+   "t": "2026-12-03T18:36:45.501Z",
+   "ip": "191.36.206.152",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-04T18:27:59.279Z",
+   "ip": "191.36.206.80",
+   "acao": "IP alterado",
+   "det": "de 191.36.206.152 para 191.36.206.80"
+  },
+  {
+   "t": "2026-12-05T11:16:50.552Z",
+   "ip": "191.36.206.80",
+   "acao": "Senha incorreta",
+   "det": "tentativa de acesso"
+  },
+  {
+   "t": "2026-12-05T11:16:51.474Z",
+   "ip": "191.36.206.80",
+   "acao": "Senha incorreta",
+   "det": "tentativa de acesso"
+  },
+  {
+   "t": "2026-12-05T11:17:26.979Z",
+   "ip": "191.36.206.80",
+   "acao": "Senha incorreta",
+   "det": "tentativa de acesso"
+  },
+  {
+   "t": "2026-12-05T11:17:52.903Z",
+   "ip": "191.36.206.80",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
    "t": "2026-12-05T23:38:37.862Z",
    "ip": "45.160.207.195",
    "acao": "IP alterado",
@@ -107,6 +143,18 @@
    "ip": "45.160.207.195",
    "acao": "Registro adicionado",
    "det": "1 player(s): Kiedis | dinheiro 1000 | itens 0 | total 1000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a Pam"
+  },
+  {
+   "t": "2026-12-05T23:39:20.178Z",
+   "ip": "191.36.195.198",
+   "acao": "IP alterado",
+   "det": "de 191.36.206.80 para 191.36.195.198"
+  },
+  {
+   "t": "2026-12-05T23:39:33.161Z",
+   "ip": "191.36.195.198",
+   "acao": "Login",
+   "det": "entrou com a senha"
   },
   {
    "t": "2026-12-05T23:47:52.354Z",
@@ -183,6 +231,30 @@
   {
    "t": "2026-12-06T00:05:33.726Z",
    "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:05:59.423Z",
+   "ip": "191.36.195.198",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
+   "t": "2026-12-06T00:06:05.404Z",
+   "ip": "191.36.195.198",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:06:11.609Z",
+   "ip": "191.36.195.198",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
+   "t": "2026-12-06T00:06:18.967Z",
+   "ip": "191.36.195.198",
    "acao": "Login",
    "det": "entrou com a senha"
   },
@@ -265,6 +337,12 @@
    "det": "Pam (ID 71393200)"
   },
   {
+   "t": "2026-12-06T00:12:09.778Z",
+   "ip": "191.36.195.198",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
    "t": "2026-12-06T00:12:10.712Z",
    "ip": "45.160.207.195",
    "acao": "Membro removido",
@@ -281,6 +359,18 @@
    "ip": "45.160.207.195",
    "acao": "Membro removido",
    "det": "Itachi Winters (ID 89341527)"
+  },
+  {
+   "t": "2026-12-06T00:12:16.021Z",
+   "ip": "191.36.195.198",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:12:16.514Z",
+   "ip": "191.36.195.198",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
   }
  ],
  "apagados": [
