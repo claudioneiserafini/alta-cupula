@@ -936,9 +936,17 @@ $("zForm").onsubmit = async e => {
 // ---- Salvar no GitHub (token só neste navegador) ----
 let ghTxt = "", ghOk = false;
 const GH_KEY = "ac_gh";
-// Token embutido (site privado de pessoas de confiança): ativa sozinho no primeiro login de cada navegador.
-// Qualquer pessoa que abrir o código-fonte consegue ler este token. Se o repositório for público, o GitHub costuma revogá-lo sozinho.
-const GH_TOKEN_EMBUTIDO = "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";
+// O token do GitHub NÃO fica escrito aqui. Ele vai criptografado com a senha do site: gere o bloco abaixo
+// com o arquivo gerar-token.html (abre no seu computador) e cole no lugar das aspas vazias.
+const GH_TOKEN_CRIPTO = "v1.lVqU9ezpvUU-2ocMZ9V_JA.YjKmeb_p_ydEpjOP.QozwzeSYrxVCNcuuWkQ6IAvzVtuJKuDKe8IQETeWx-AUisGWL9PvIPM431FTF7EXxLAxjv09PK8kD1X_b6VXzuccIt44tgGI9kXhOkGOENEEbh_0YKdMS1JpROy0nisSlJnxRMUv3B3K9KtrTg";
+let senhaSessao = null;                       // a senha digitada no login, só na memória
+async function ghDecifra(blob, senha){
+  const [v, salt, iv, ct] = blob.split(".");
+  if(v !== "v1") throw 0;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name:"PBKDF2", salt:unb64u(salt), iterations:600000, hash:"SHA-256" }, base, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv:unb64u(iv) }, key, unb64u(ct)));
+}
 const ghCfg = () => { try{ return JSON.parse(localStorage.getItem(GH_KEY) || "null"); }catch(_){ return null; } };
 function ghDetecta(){
   const m = location.hostname.match(/^([^.]+)\.github\.io$/i); if(!m) return null;
@@ -1003,7 +1011,10 @@ async function ghSync(){
       throw { status:r.status };
     }
     ghSt(`Sincronizado ✓ às ${horaAgora()}`, "ok");
-  }catch(e){ ghSt(ghErro(e), "err"); }
+  }catch(e){
+    if(e && e.status===401){ localStorage.removeItem(GH_KEY); ghSt("Token inválido ou expirado. Clique em Sair e entre de novo para reativar.", "err"); }
+    else ghSt(ghErro(e), "err");
+  }
   ghBusy = false;
   if(ghDirty){ ghDirty = false; ghAgendar(); }
 }
@@ -1018,8 +1029,12 @@ async function ghLeitura(){                // sem token: só lê o arquivo públ
 }
 function ghTick(){ if(document.hidden) return; ghCfg() ? ghSync() : ghLeitura(); }
 async function ghAuto(){
-  if(ghCfg() || !GH_TOKEN_EMBUTIDO) return;
-  const tk = GH_TOKEN_EMBUTIDO, H = ghH({ token:tk }), aviso = (titulo,texto,bom) => confirmar({ titulo, texto, ok:"Ok", semCancelar:true, perigo:!bom, icone:bom?"check":"alert" });
+  if(ghCfg() || !GH_TOKEN_CRIPTO) return;
+  const aviso = (titulo,texto,bom) => confirmar({ titulo, texto, ok:"Ok", semCancelar:true, perigo:!bom, icone:bom?"check":"alert" });
+  if(!senhaSessao){ toast("Para ativar o salvamento no GitHub, clique em Sair e entre de novo digitando a senha."); return; }
+  let tk; try{ tk = await ghDecifra(GH_TOKEN_CRIPTO, senhaSessao); }
+  catch(_){ await aviso("Não foi possível abrir o token", "O token guardado no site não abre com esta senha. Gere o bloco de novo no gerar-token.html usando a senha atual do site.", false); return; }
+  const H = ghH({ token:tk });
   try{
     let info = null; const d = ghDetecta();
     if(d){
@@ -1069,6 +1084,7 @@ $("gateForm").onsubmit = async e => {
   if(!(window.crypto && crypto.subtle)){ $("pwErr").textContent = "Abra o site pelo link https (GitHub Pages)."; return; }
   const senha = $("pw").value;
   if(await sha(senha) === HASH){
+    senhaSessao = senha;
     if(ip) localStorage.setItem(AUTH, JSON.stringify({ip}));
     sessionStorage.setItem("ac_ok","1");
     $("pw").value=""; $("pwErr").textContent="";
@@ -1079,7 +1095,7 @@ $("gateForm").onsubmit = async e => {
 };
 $("sair").onclick = async () => {
   log("Logout");
-  localStorage.removeItem(AUTH); sessionStorage.removeItem("ac_ok");
+  localStorage.removeItem(AUTH); sessionStorage.removeItem("ac_ok"); senhaSessao = null;
   $("app").classList.add("hide"); $("gate").classList.remove("hide"); pedirSenha();
 };
 (async () => {
