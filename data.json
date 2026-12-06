@@ -1,62 +1,7 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:11:43.155Z",
- "membros": [
-  {
-   "k": "mx0sokugyt1s",
-   "nome": "Kiedis",
-   "id": "38284796",
-   "ip": "45.178.58.246"
-  },
-  {
-   "k": "mx0sqew537m9",
-   "nome": "Pam",
-   "id": "71393200",
-   "ip": "45.178.58.246"
-  },
-  {
-   "k": "mx0sqm2e57c7",
-   "nome": "Redondin",
-   "id": "30727364",
-   "ip": "45.178.58.246"
-  },
-  {
-   "k": "mx7ux74p7x0y",
-   "nome": "Redondin",
-   "id": "30727364",
-   "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx7uxezp80id",
-   "nome": "Kiedis",
-   "id": "38284796",
-   "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx7uxje62898",
-   "nome": "Pam",
-   "id": "71393200",
-   "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx7uxpcc2crh",
-   "nome": "Garith",
-   "id": "93446633",
-   "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx7uxut0hsvb",
-   "nome": "Gabre",
-   "id": "15136795",
-   "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx7uy4g8hf73",
-   "nome": "Itachi Winters",
-   "id": "89341527",
-   "ip": "45.160.207.211"
-  }
- ],
+ "atualizado": "2026-12-06T00:12:16.345Z",
+ "membros": [],
  "registros": [],
  "historico": [
   {
@@ -282,6 +227,60 @@
    "ip": "45.160.207.195",
    "acao": "Ativou o salvamento no GitHub",
    "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
+  },
+  {
+   "t": "2026-12-06T00:12:03.880Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-12-06T00:12:05.244Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Pam (ID 71393200)"
+  },
+  {
+   "t": "2026-12-06T00:12:06.280Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Redondin (ID 30727364)"
+  },
+  {
+   "t": "2026-12-06T00:12:07.343Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Redondin (ID 30727364)"
+  },
+  {
+   "t": "2026-12-06T00:12:08.657Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-12-06T00:12:09.667Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Pam (ID 71393200)"
+  },
+  {
+   "t": "2026-12-06T00:12:10.712Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Garith (ID 93446633)"
+  },
+  {
+   "t": "2026-12-06T00:12:11.778Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Gabre (ID 15136795)"
+  },
+  {
+   "t": "2026-12-06T00:12:12.839Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Itachi Winters (ID 89341527)"
   }
  ],
  "apagados": [
@@ -293,7 +292,16 @@
   "mx7htnw4t0hj",
   "mx7i0zu873gr",
   "mx7i4oszii5z",
-  "mxb2jxpa1fod"
+  "mxb2jxpa1fod",
+  "mx0sokugyt1s",
+  "mx0sqew537m9",
+  "mx0sqm2e57c7",
+  "mx7ux74p7x0y",
+  "mx7uxezp80id",
+  "mx7uxje62898",
+  "mx7uxpcc2crh",
+  "mx7uxut0hsvb",
+  "mx7uy4g8hf73"
  ],
  "precos": {
   "reag": {
