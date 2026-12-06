@@ -196,6 +196,9 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
 .st-ok{color:var(--ok)}
 .st-err{color:var(--danger)}
 .chip-st{font-size:.8rem;margin-right:10px}
+.tbl thead th{white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:12px 8px;letter-spacing:.02em}
+.tbl thead .th{white-space:nowrap}
+@media (max-width:1050px){.tbl thead .th .i{display:none}}
 </style>
 </head>
 <body>
@@ -261,7 +264,7 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
         <div class="row"><h2 style="margin:0"><i class="i" data-i="list"></i> Registros (<span id="rCount">0</span>)</h2>
           <input id="rBusca" placeholder="Buscar" style="max-width:220px"></div>
         <div class="scroll"><table class="tbl">
-          <colgroup><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:11%"><col style="width:8%"><col style="width:6%"></colgroup>
+          <colgroup><col style="width:17%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:13%"><col style="width:12%"><col style="width:8%"></colgroup>
           <thead><tr><th><span class="th"><i class="i" data-i="users"></i>Players</span></th><th class="num"><span class="th num"><i class="i" data-i="coin"></i>Valor</span></th><th class="num"><span class="th num"><i class="i" data-i="reag"></i>Reagente</span></th><th class="num"><span class="th num"><i class="i" data-i="mac"></i>Maconha</span></th><th class="num"><span class="th num"><i class="i" data-i="chave"></i>Chaves</span></th><th class="num"><span class="th num"><i class="i" data-i="sigma"></i>Total</span></th><th><span class="th"><i class="i" data-i="send"></i>Entregue a</span></th><th><span class="th"><i class="i" data-i="clock"></i>Horário</span></th><th></th></tr></thead>
           <tbody id="rBody"></tbody>
           <tfoot><tr><td><b>Total</b></td><td class="num" data-l="Valor" id="tV">0</td><td class="num" data-l="Reagente" id="tR">0</td><td class="num" data-l="Maconha" id="tM">0</td><td class="num" data-l="Chaves" id="tC">0</td><td class="num" data-l="Total" id="tTot">0</td><td colspan="3"></td></tr></tfoot>
@@ -351,28 +354,12 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
             <input type="file" id="file" accept="application/json" class="hide">
           </div>
         </div>
-        <div class="panel dcard perigo">
-          <div class="dico" aria-hidden="true"><i class="i" data-i="alert"></i></div>
-          <h2>Zerar tudo</h2>
-          <p class="hint">Apaga membros, registros e histórico deste navegador e volta os preços ao padrão. Pede confirmação e a senha do site. Um backup é baixado automaticamente antes.</p>
-          <div class="actions"><button class="btn danger" id="zAbrir"><i class="i" data-i="trash"></i>Zerar tudo</button></div>
-        </div>
       </div>
     </section>
 
     <!-- PREÇOS (menu lateral) -->
     <button type="button" class="pbtn" id="pAbrir" aria-controls="pDrawer" aria-expanded="false"><i class="i" data-i="tag"></i>Preços</button>
     <div class="pov hide" id="pOv"></div>
-    <div class="modal hide" id="zModal" role="dialog" aria-modal="true" aria-labelledby="zTit">
-      <form class="mbox" id="zForm">
-        <div class="mico perigo"><i class="i" data-i="lock"></i></div>
-        <h2 id="zTit">Confirmar com a senha</h2>
-        <p class="hint" style="margin:0 0 12px">Digite a senha do site para apagar tudo. Não dá para desfazer.</p>
-        <input id="zPw" type="password" autocomplete="off" placeholder="Senha do site" aria-label="Senha do site">
-        <p class="err" id="zErr"></p>
-        <div class="actions" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn ghost" id="zCancel">Cancelar</button><button type="submit" class="btn danger"><i class="i" data-i="trash"></i>Apagar tudo</button></div>
-      </form>
-    </div>
     <aside class="pdrawer" id="pDrawer" aria-label="Valor dos itens">
       <div class="phead"><h2>Valor dos itens</h2><button type="button" class="icon" id="pFechar" aria-label="Fechar"><i class="i" data-i="x"></i></button></div>
       <p class="hint" style="margin:0">Defina quanto vale cada unidade. Aceita 500, 500k ou 1m. Os itens de cada registro são somados automaticamente ao valor em dinheiro, e esse total é o que vai para o rank.</p>
@@ -380,6 +367,17 @@ textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);pad
       <div class="actions" style="margin-top:16px"><button type="button" class="btn ghost sm" id="pPadrao"><i class="i" data-i="undo"></i>Restaurar preços padrão</button></div>
     </aside>
   </div>
+</div>
+<div class="modal hide" id="eModal" role="dialog" aria-modal="true" aria-labelledby="eTit">
+  <form class="mbox" id="eForm" style="text-align:left">
+    <div class="mico"><i class="i" data-i="edit"></i></div>
+    <h2 id="eTit" style="text-align:center">Editar membro</h2>
+    <label>Nome do jogador<input id="eNome" autocomplete="off"></label>
+    <label>ID do jogador<input id="eId" autocomplete="off"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="eReg" checked style="width:auto"> Atualizar o nome também nos registros antigos</label>
+    <p class="err" id="eErr"></p>
+    <div class="actions" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn ghost" id="eCancel">Cancelar</button><button type="submit" class="btn"><i class="i" data-i="check"></i>Salvar</button></div>
+  </form>
 </div>
 <div class="modal hide" id="cModal" role="dialog" aria-modal="true" aria-labelledby="cTit">
   <div class="mbox">
@@ -456,6 +454,7 @@ const ICO = {
   undo:svgI('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>'),
   logout:svgI('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
   x:svgI('<path d="M6 6l12 12M18 6L6 18"/>'),
+  edit:svgI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>'),
   cloud:svgI('<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 8.5H7z"/>'),
   refresh:svgI('<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>')
 };
@@ -523,6 +522,7 @@ function renderM(){
     <td data-l="Nome">${esc(m.nome)}</td><td class="mono" data-l="ID">${esc(m.id)}</td>
     <td class="ac">
       <button class="icon" data-copy="${esc(m.id)}" aria-label="Copiar ID de ${esc(m.nome)}" title="Copiar ID">${ICO.copy}</button>
+      <button class="icon" data-edm="${m.k}" aria-label="Editar ${esc(m.nome)}" title="Editar nome e ID">${ICO.edit}</button>
       <button class="icon del" data-delm="${m.k}" aria-label="Remover ${esc(m.nome)}" title="Remover membro">${ICO.trash}</button>
     </td></tr>`).join("");
 }
@@ -534,8 +534,40 @@ $("mAdd").onclick = () => {
   $("mNome").value = $("mId").value = ""; $("mNome").focus(); renderM();
 };
 $("mBusca").oninput = renderM;
+let editandoK = null;
+function abrirEdicao(m){
+  editandoK = m.k; $("eNome").value = m.nome; $("eId").value = m.id; $("eReg").checked = true; $("eErr").textContent = "";
+  $("eModal").classList.remove("hide"); $("eNome").focus(); $("eNome").select();
+}
+const fechaEdicao = () => { $("eModal").classList.add("hide"); editandoK = null; };
+$("eCancel").onclick = fechaEdicao;
+$("eModal").onclick = e => { if(e.target===$("eModal")) fechaEdicao(); };
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("eModal").classList.contains("hide")) fechaEdicao(); });
+$("eForm").onsubmit = e => {
+  e.preventDefault();
+  const m = db.membros.find(x=>x.k===editandoK); if(!m){ fechaEdicao(); return; }
+  const nome = $("eNome").value.trim(), id = $("eId").value.trim();
+  if(!nome || !id){ $("eErr").textContent = "Preencha nome e ID."; return; }
+  if(db.membros.some(x=>x.k!==m.k && x.id===id)){ $("eErr").textContent = "Já existe outro membro com esse ID."; return; }
+  const antigo = m.nome, antigoId = m.id;
+  if(nome===antigo && id===antigoId){ fechaEdicao(); toast("Nada foi alterado"); return; }
+  const agora = Date.now(); m.nome = nome; m.id = id; m.u = agora;
+  let n = 0;
+  if($("eReg").checked && nome!==antigo){
+    const igual = x => String(x||"").trim().toLowerCase() === antigo.trim().toLowerCase();
+    db.registros.forEach(r => {
+      let mud = false;
+      if(Array.isArray(r.players) && r.players.some(igual)){ r.players = r.players.map(x => igual(x) ? nome : x); r.player = r.players.join(" + "); mud = true; }
+      if(igual(r.quem)){ r.quem = nome; mud = true; }
+      if(mud){ r.u = agora; n++; }
+    });
+  }
+  log("Membro editado", `${antigo} (ID ${antigoId}) → ${nome} (ID ${id})` + (n ? ` · ${n} registro(s) atualizado(s)` : ""));
+  fechaEdicao(); renderM(); renderR(); renderK(); toast("Membro atualizado");
+};
 $("mBody").onclick = async e => {
-  const c = e.target.closest("[data-copy]"), d = e.target.closest("[data-delm]");
+  const c = e.target.closest("[data-copy]"), d = e.target.closest("[data-delm]"), ed = e.target.closest("[data-edm]");
+  if(ed){ const m = db.membros.find(x=>x.k===ed.dataset.edm); if(m) abrirEdicao(m); return; }
   if(c){
     try { await navigator.clipboard.writeText(c.dataset.copy); }
     catch(_){ const t=document.createElement("textarea"); t.value=c.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
@@ -814,7 +846,7 @@ async function desempacotar(t){
 function mergeDB(a,b){
   const z = Math.max(a.zerarT||0, b.zerarT||0);                       // "Zerar tudo" descarta histórico mais antigo
   const ap = new Set([...(a.apagados||[]), ...(b.apagados||[])]);
-  const un = (x,y) => { const m = new Map(); [...(x||[]),...(y||[])].forEach(i=>{ if(i && i.k && !ap.has(i.k)) m.set(i.k, i); }); return [...m.values()]; };
+  const un = (x,y) => { const m = new Map(); [...(x||[]),...(y||[])].forEach(i=>{ if(!i || !i.k || ap.has(i.k)) return; const o = m.get(i.k); if(!o || (i.u||0) >= (o.u||0)) m.set(i.k, i); }); return [...m.values()]; };
   const hm = new Map(); [...(a.historico||[]),...(b.historico||[])].forEach(h=>{ if(h && (Date.parse(h.t)||0) >= z) hm.set(h.t+"|"+h.ip+"|"+h.acao+"|"+h.det, h); });
   const pb = (b.precosT||0) > (a.precosT||0) ? b : a;                 // preços: vale o alterado por último
   return { membros:un(a.membros,b.membros), registros:un(a.registros,b.registros),
@@ -917,21 +949,6 @@ function renderK(){
     .map(x => `<tr><td data-l="Item"><span class="qd" style="margin:0"><span class="ic c${x.c}">${IC[x.id]}</span>${nomes[x.id][0]} ${x.n.toLowerCase()}</span></td><td class="num" data-l="Valor">R$ ${nf(x.v)}</td></tr>`).join("")
     || '<tr><td colspan="2" class="empty">Nenhum preço definido.</td></tr>';
 }
-// ---- Zerar tudo (confirmação + senha) ----
-$("zAbrir").onclick = async () => {
-  if(!await confirmar({ titulo:"Zerar tudo?", texto:"Isso apaga TODOS os membros, registros e o histórico deste navegador e volta os preços ao padrão.\nUm backup é baixado antes.", ok:"Continuar", perigo:true, icone:"alert" })) return;
-  $("zPw").value = ""; $("zErr").textContent = ""; $("zModal").classList.remove("hide"); $("zPw").focus();
-};
-$("zCancel").onclick = () => $("zModal").classList.add("hide");
-document.addEventListener("keydown", e => { if(e.key==="Escape") $("zModal").classList.add("hide"); });
-$("zForm").onsubmit = async e => {
-  e.preventDefault();
-  if(await sha($("zPw").value) !== HASH){ $("zErr").textContent = "Senha incorreta."; log("Senha incorreta", "tentativa de zerar tudo"); $("zPw").select(); return; }
-  baixar(`backup-antes-de-zerar-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(db,null,2), "application/json");
-  const mortos = [...db.membros, ...db.registros].map(i=>i.k);
-  db = { membros:[], registros:[], historico:[], apagados:[...(db.apagados||[]), ...mortos], precos:JSON.parse(JSON.stringify(PRECOS_PADRAO)), precosV:2, precosT:Date.now(), zerarT:Date.now() };
-  $("zModal").classList.add("hide"); log("Zerou tudo", "todos os dados foram apagados"); renderAll(); toast("Tudo zerado");
-};
 // ---- fim do link / rank ----
 // ---- Salvar no GitHub (token só neste navegador) ----
 let ghTxt = "", ghOk = false;
