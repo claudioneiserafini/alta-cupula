@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-05T23:57:50.252Z",
+ "atualizado": "2026-12-06T00:07:49.912Z",
  "membros": [
   {
    "k": "mx7ux74p7x0y",
@@ -228,6 +228,36 @@
    "ip": "45.160.207.195",
    "acao": "Alterou preço",
    "det": "Chave dourada: 80.000"
+  },
+  {
+   "t": "2026-12-06T00:05:30.686Z",
+   "ip": "45.160.207.195",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
+   "t": "2026-12-06T00:05:33.726Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:07:45.501Z",
+   "ip": "45.160.207.195",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
+   "t": "2026-12-06T00:07:48.743Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:07:49.511Z",
+   "ip": "45.160.207.195",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
   }
  ],
  "apagados": [
