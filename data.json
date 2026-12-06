@@ -1,13 +1,7 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:13:30.284Z",
+ "atualizado": "2026-12-06T00:13:39.371Z",
  "membros": [
-  {
-   "k": "mxb38w25wqrp",
-   "nome": "Kiedis",
-   "id": "38284796",
-   "ip": "45.160.207.195"
-  },
   {
    "k": "mxb389ot0rfk",
    "nome": "PIT Pam",
@@ -396,6 +390,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-12-06T00:13:36.467Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro removido",
+   "det": "Kiedis (ID 38284796)"
   }
  ],
  "apagados": [
@@ -416,7 +416,8 @@
   "mx7uxje62898",
   "mx7uxpcc2crh",
   "mx7uxut0hsvb",
-  "mx7uy4g8hf73"
+  "mx7uy4g8hf73",
+  "mxb38w25wqrp"
  ],
  "precos": {
   "reag": {
