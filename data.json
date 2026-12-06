@@ -1,12 +1,18 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:13:39.371Z",
+ "atualizado": "2026-12-06T00:13:46.114Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
    "nome": "PIT Pam",
    "id": "71393200",
    "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxb3976jv29w",
+   "nome": "PIT Kiedis",
+   "id": "38284796",
+   "ip": "45.160.207.195"
   }
  ],
  "registros": [],
@@ -396,6 +402,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro removido",
    "det": "Kiedis (ID 38284796)"
+  },
+  {
+   "t": "2026-12-06T00:13:43.195Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "PIT Kiedis (ID 38284796)"
   }
  ],
  "apagados": [
