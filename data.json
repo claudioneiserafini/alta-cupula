@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T05:33:56.073Z",
+ "atualizado": "2026-12-06T06:00:29.171Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -503,6 +503,34 @@
    "quem": "",
    "hora": "2026-12-06T02:33",
    "ip": "201.43.172.81"
+  },
+  {
+   "k": "mxbfn30a6gck",
+   "players": [
+    "Gabre"
+   ],
+   "player": "Gabre",
+   "valor": 0,
+   "vi": 30000,
+   "total": 30000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 1,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "PIT Redondin",
+   "hora": "2026-12-06T03:00",
+   "ip": "191.36.195.198"
   }
  ],
  "historico": [
@@ -1179,6 +1207,12 @@
    "ip": "201.43.172.81",
    "acao": "Registro adicionado",
    "det": "1 player(s): DuraN | dinheiro 0 | itens 60000 | total 60000 | reagente V0/R0/D0 | maconha V2/R0/D0 | chaves V0/R0/D0 | entregue a —"
+  },
+  {
+   "t": "2026-12-06T06:00:26.362Z",
+   "ip": "191.36.195.198",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Gabre | dinheiro 0 | itens 30000 | total 30000 | reagente V0/R0/D0 | maconha V1/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
   }
  ],
  "apagados": [
