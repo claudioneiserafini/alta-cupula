@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T05:32:52.672Z",
+ "atualizado": "2026-12-06T05:33:04.485Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -446,6 +446,34 @@
    },
    "quem": "",
    "hora": "2026-12-06T02:32",
+   "ip": "201.43.172.81"
+  },
+  {
+   "k": "mxbentdwy8fl",
+   "players": [
+    "rcbueno"
+   ],
+   "player": "rcbueno",
+   "valor": 188000,
+   "vi": 0,
+   "total": 188000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "",
+   "hora": "2026-12-06T02:33",
    "ip": "201.43.172.81"
   }
  ],
@@ -1111,6 +1139,12 @@
    "ip": "201.43.172.81",
    "acao": "Registro adicionado",
    "det": "1 player(s): Saga | dinheiro 70000 | itens 0 | total 70000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
+  },
+  {
+   "t": "2026-12-06T05:33:00.932Z",
+   "ip": "201.43.172.81",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): rcbueno | dinheiro 188000 | itens 0 | total 188000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
   }
  ],
  "apagados": [
