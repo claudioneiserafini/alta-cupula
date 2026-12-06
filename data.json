@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T01:53:59.363Z",
+ "atualizado": "2026-12-06T02:17:01.247Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -81,7 +81,36 @@
    "ip": "191.36.195.198"
   }
  ],
- "registros": [],
+ "registros": [
+  {
+   "k": "mxb7npbjhs1a",
+   "players": [
+    "Koda"
+   ],
+   "player": "Koda",
+   "valor": 183000,
+   "vi": 0,
+   "total": 183000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "PIT Redondin",
+   "hora": "2026-12-05T23:16",
+   "ip": "191.36.195.198"
+  }
+ ],
  "historico": [
   {
    "t": "2026-11-28T19:15:43.544Z",
@@ -618,6 +647,12 @@
    "ip": "45.160.207.195",
    "acao": "Registro removido",
    "det": "Koda | total 150.000"
+  },
+  {
+   "t": "2026-12-06T02:16:58.352Z",
+   "ip": "191.36.195.198",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Koda | dinheiro 183000 | itens 0 | total 183000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
   }
  ],
  "apagados": [
