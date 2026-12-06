@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T06:00:29.171Z",
+ "atualizado": "2026-12-06T07:48:40.429Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -531,6 +531,36 @@
    "quem": "PIT Redondin",
    "hora": "2026-12-06T03:00",
    "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxbji77p51ce",
+   "players": [
+    "Gabre",
+    "Saga",
+    "Garith"
+   ],
+   "player": "Gabre + Saga + Garith",
+   "valor": 340000,
+   "vi": 0,
+   "total": 340000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "",
+   "hora": "2026-12-06T04:48",
+   "ip": "201.43.172.81"
   }
  ],
  "historico": [
@@ -1213,6 +1243,12 @@
    "ip": "191.36.195.198",
    "acao": "Registro adicionado",
    "det": "1 player(s): Gabre | dinheiro 0 | itens 30000 | total 30000 | reagente V0/R0/D0 | maconha V1/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
+  },
+  {
+   "t": "2026-12-06T07:48:36.997Z",
+   "ip": "201.43.172.81",
+   "acao": "Registro adicionado",
+   "det": "3 player(s): Gabre + Saga + Garith | dinheiro 340000 | itens 0 | total 340000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
   }
  ],
  "apagados": [
