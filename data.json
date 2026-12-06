@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:18:38.099Z",
+ "atualizado": "2026-12-06T00:20:33.271Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -67,12 +67,6 @@
    "nome": "DuraN",
    "id": "93649842",
    "ip": "45.160.207.195"
-  },
-  {
-   "k": "mxb3fghu5z8u",
-   "nome": "Batman",
-   "id": "79647355",
-   "ip": "191.36.195.198"
   }
  ],
  "registros": [],
@@ -540,6 +534,12 @@
    "ip": "191.36.195.198",
    "acao": "Membro adicionado",
    "det": "Batman (ID 79647355)"
+  },
+  {
+   "t": "2026-12-06T00:20:30.058Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro removido",
+   "det": "Batman (ID 79647355)"
   }
  ],
  "apagados": [
@@ -562,7 +562,8 @@
   "mx7uxut0hsvb",
   "mx7uy4g8hf73",
   "mxb38w25wqrp",
-  "mxb3bnki1olo"
+  "mxb3bnki1olo",
+  "mxb3fghu5z8u"
  ],
  "precos": {
   "reag": {
