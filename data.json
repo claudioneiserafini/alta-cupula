@@ -1,7 +1,25 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:07:49.912Z",
+ "atualizado": "2026-12-06T00:11:43.155Z",
  "membros": [
+  {
+   "k": "mx0sokugyt1s",
+   "nome": "Kiedis",
+   "id": "38284796",
+   "ip": "45.178.58.246"
+  },
+  {
+   "k": "mx0sqew537m9",
+   "nome": "Pam",
+   "id": "71393200",
+   "ip": "45.178.58.246"
+  },
+  {
+   "k": "mx0sqm2e57c7",
+   "nome": "Redondin",
+   "id": "30727364",
+   "ip": "45.178.58.246"
+  },
   {
    "k": "mx7ux74p7x0y",
    "nome": "Redondin",
@@ -37,24 +55,6 @@
    "nome": "Itachi Winters",
    "id": "89341527",
    "ip": "45.160.207.211"
-  },
-  {
-   "k": "mx0sokugyt1s",
-   "nome": "Kiedis",
-   "id": "38284796",
-   "ip": "45.178.58.246"
-  },
-  {
-   "k": "mx0sqew537m9",
-   "nome": "Pam",
-   "id": "71393200",
-   "ip": "45.178.58.246"
-  },
-  {
-   "k": "mx0sqm2e57c7",
-   "nome": "Redondin",
-   "id": "30727364",
-   "ip": "45.178.58.246"
   }
  ],
  "registros": [],
@@ -258,9 +258,34 @@
    "ip": "45.160.207.195",
    "acao": "Ativou o salvamento no GitHub",
    "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
+  },
+  {
+   "t": "2026-12-06T00:11:34.518Z",
+   "ip": "45.160.207.195",
+   "acao": "Logout",
+   "det": ""
+  },
+  {
+   "t": "2026-12-06T00:11:38.987Z",
+   "ip": "45.160.207.195",
+   "acao": "Senha incorreta",
+   "det": "tentativa de acesso"
+  },
+  {
+   "t": "2026-12-06T00:11:42.335Z",
+   "ip": "45.160.207.195",
+   "acao": "Login",
+   "det": "entrou com a senha"
+  },
+  {
+   "t": "2026-12-06T00:11:42.756Z",
+   "ip": "45.160.207.195",
+   "acao": "Ativou o salvamento no GitHub",
+   "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
   }
  ],
  "apagados": [
+  "mxb20nvrjtst",
   "mx0vqlpmluzr",
   "mx0qemzvicy1",
   "mx0qf5s0elmt",
@@ -268,7 +293,6 @@
   "mx7htnw4t0hj",
   "mx7i0zu873gr",
   "mx7i4oszii5z",
-  "mxb20nvrjtst",
   "mxb2jxpa1fod"
  ],
  "precos": {
