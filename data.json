@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:14:20.369Z",
+ "atualizado": "2026-12-06T00:14:28.585Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -18,6 +18,12 @@
    "k": "mxb39xlg20cs",
    "nome": "PIT Redondin",
    "id": "30727364",
+   "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3a3tolf2h",
+   "nome": "Garith",
+   "id": "93446633",
    "ip": "45.160.207.195"
   }
  ],
@@ -420,6 +426,12 @@
    "ip": "45.160.207.195",
    "acao": "Membro adicionado",
    "det": "PIT Redondin (ID 30727364)"
+  },
+  {
+   "t": "2026-12-06T00:14:25.500Z",
+   "ip": "45.160.207.195",
+   "acao": "Membro adicionado",
+   "det": "Garith (ID 93446633)"
   }
  ],
  "apagados": [
