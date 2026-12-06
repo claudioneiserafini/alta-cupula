@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T03:21:25.514Z",
+ "atualizado": "2026-12-06T03:43:32.324Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -228,6 +228,34 @@
    },
    "quem": "",
    "hora": "2026-12-06T00:21",
+   "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxbaqys9lr3k",
+   "players": [
+    "Koda"
+   ],
+   "player": "Koda",
+   "valor": 250000,
+   "vi": 0,
+   "total": 250000,
+   "reag": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "mac": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "chave": {
+    "v": 0,
+    "r": 0,
+    "d": 0
+   },
+   "quem": "PIT Redondin",
+   "hora": "2026-12-06T00:43",
    "ip": "191.36.195.198"
   }
  ],
@@ -833,6 +861,12 @@
    "ip": "191.36.195.198",
    "acao": "Registro adicionado",
    "det": "3 player(s): Cafetones + Gabre + Garith | dinheiro 460000 | itens 0 | total 460000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
+  },
+  {
+   "t": "2026-12-06T03:43:29.433Z",
+   "ip": "191.36.195.198",
+   "acao": "Registro adicionado",
+   "det": "1 player(s): Koda | dinheiro 250000 | itens 0 | total 250000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
   }
  ],
  "apagados": [
