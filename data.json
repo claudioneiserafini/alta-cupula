@@ -1,7 +1,14 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:12:16.911Z",
- "membros": [],
+ "atualizado": "2026-12-06T00:13:00.317Z",
+ "membros": [
+  {
+   "k": "mxb389ot0rfk",
+   "nome": "PIT Pam",
+   "id": "71393200",
+   "ip": "191.36.195.198"
+  }
+ ],
  "registros": [],
  "historico": [
   {
@@ -371,6 +378,12 @@
    "ip": "191.36.195.198",
    "acao": "Ativou o salvamento no GitHub",
    "det": "claudioneiserafini/alta-cupula · main · data.json (token embutido)"
+  },
+  {
+   "t": "2026-12-06T00:12:59.789Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "PIT Pam (ID 71393200)"
   }
  ],
  "apagados": [
