@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T00:21:59.203Z",
+ "atualizado": "2026-12-06T00:26:36.264Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -67,6 +67,12 @@
    "nome": "DuraN",
    "id": "93649842",
    "ip": "45.160.207.195"
+  },
+  {
+   "k": "mxb3pou6hekn",
+   "nome": "henri",
+   "id": "87655829",
+   "ip": "191.36.195.198"
   }
  ],
  "registros": [
@@ -575,9 +581,16 @@
    "ip": "45.160.207.195",
    "acao": "Registro adicionado",
    "det": "1 player(s): PIT Kiedis | dinheiro 5000000 | itens 180000 | total 5180000 | reagente V0/R0/D0 | maconha V0/R3/D0 | chaves V0/R0/D0 | entregue a PIT Pam"
+  },
+  {
+   "t": "2026-12-06T00:26:32.574Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "henri (ID 87655829)"
   }
  ],
  "apagados": [
+  "mxb20nvrjtst",
   "mx0vqlpmluzr",
   "mx0qemzvicy1",
   "mx0qf5s0elmt",
@@ -585,7 +598,6 @@
   "mx7htnw4t0hj",
   "mx7i0zu873gr",
   "mx7i4oszii5z",
-  "mxb20nvrjtst",
   "mxb2jxpa1fod",
   "mx0sokugyt1s",
   "mx0sqew537m9",
