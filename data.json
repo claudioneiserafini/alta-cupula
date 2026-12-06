@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T05:21:26.458Z",
+ "atualizado": "2026-12-06T05:22:20.835Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -97,6 +97,12 @@
    "nome": "Loiro",
    "id": "93803041",
    "ip": "201.43.172.81"
+  },
+  {
+   "k": "mxbea155lhxy",
+   "nome": "Saga",
+   "id": "78337768",
+   "ip": "191.36.195.198"
   }
  ],
  "registros": [
@@ -1031,6 +1037,12 @@
    "ip": "191.36.195.198",
    "acao": "Registro adicionado",
    "det": "1 player(s): Gabre | dinheiro 0 | itens 10000 | total 10000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V1/R0/D0 | entregue a —"
+  },
+  {
+   "t": "2026-12-06T05:22:17.801Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "Saga (ID 78337768)"
   }
  ],
  "apagados": [
