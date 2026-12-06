@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T02:45:39.702Z",
+ "atualizado": "2026-12-06T03:20:55.659Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -78,6 +78,12 @@
    "k": "mxb4gzop1ctm",
    "nome": "Pimposinho",
    "id": "34269964",
+   "ip": "191.36.195.198"
+  },
+  {
+   "k": "mxb9xvzkckrb",
+   "nome": "Cafetones",
+   "id": "40575043",
    "ip": "191.36.195.198"
   }
  ],
@@ -785,6 +791,12 @@
    "ip": "201.43.172.81",
    "acao": "Registro adicionado",
    "det": "1 player(s): DuraN | dinheiro 0 | itens 30000 | total 30000 | reagente V0/R0/D0 | maconha V1/R0/D0 | chaves V0/R0/D0 | entregue a PIT Redondin"
+  },
+  {
+   "t": "2026-12-06T03:20:52.784Z",
+   "ip": "191.36.195.198",
+   "acao": "Membro adicionado",
+   "det": "Cafetones (ID 40575043)"
   }
  ],
  "apagados": [
