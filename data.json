@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-06T07:48:40.429Z",
+ "atualizado": "2026-12-07T12:46:52.870Z",
  "membros": [
   {
    "k": "mxb389ot0rfk",
@@ -1249,6 +1249,12 @@
    "ip": "201.43.172.81",
    "acao": "Registro adicionado",
    "det": "3 player(s): Gabre + Saga + Garith | dinheiro 340000 | itens 0 | total 340000 | reagente V0/R0/D0 | maconha V0/R0/D0 | chaves V0/R0/D0 | entregue a —"
+  },
+  {
+   "t": "2026-12-07T12:46:49.609Z",
+   "ip": "177.129.25.221",
+   "acao": "IP alterado",
+   "det": "de 143.0.229.3 para 177.129.25.221"
   }
  ],
  "apagados": [
